@@ -79,7 +79,7 @@ MUJOCO_GL=egl .venv/bin/python 02_manipulation_vla/run_task.py --headless
 .venv/bin/python 02_manipulation_vla/run_tcp_retarget.py --output out/round_table_demo
 ```
 
-加 `--gui` 可在 MuJoCo 窗口观看。仓库提供单条 TCP 样例、初始状态和圆桌资产。详见 [圆桌抓放与数据交接](02_manipulation_vla/examples/g1_tcp_round_table/README.md) 和 [仿真录像](media/stretch_g1_round_table.mp4)。
+固定停靠模式默认采集头部和腕部 RGB，图像、动作前的关节状态和对应动作保存在 `--output` 目录。加 `--gui` 可在 MuJoCo 窗口观看，加 `--no-cameras` 可只运行物理仿真。详见 [圆桌抓放与数据交接](02_manipulation_vla/examples/g1_tcp_round_table/README.md) 和 [仿真录像](media/stretch_g1_round_table.mp4)。
 
 ## 运行结果
 

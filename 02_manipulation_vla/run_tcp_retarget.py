@@ -54,6 +54,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="New run directory")
     parser.add_argument("--no-support-projection", action="store_true")
     parser.add_argument("--no-release-adapt", action="store_true")
+    parser.add_argument("--no-cameras", action="store_true", help="Skip head/wrist RGB recording for a fixed-dock run")
     view = parser.add_mutually_exclusive_group()
     view.add_argument("--gui", action="store_true", help="Watch at real-time speed in MuJoCo")
     view.add_argument("--render", action="store_true", help="Save an overview PNG per control step")
@@ -62,7 +63,8 @@ def main():
         parser.error("--dock applies to fixed-dock runs")
     if args.output.exists():
         parser.error("Output directory already exists")
-    if args.render:
+    record_rgb = not (args.navigate or args.no_cameras)
+    if not args.gui and (record_rgb or args.render):
         os.environ.setdefault("MUJOCO_GL", "egl")
     os.environ.setdefault("NUMBA_CACHE_DIR", str(ROOT / ".cache/numba"))
     os.environ.setdefault("MPLCONFIGDIR", str(ROOT / ".cache/matplotlib"))
@@ -71,9 +73,11 @@ def main():
 
     activate()
     import mujoco
-    from manipulation.tcp_retarget import TcpReplay, restore_dock, run_retarget
+    from configs import load
+    from manipulation.tcp_retarget import ROUND_TABLE_INSTRUCTION, TcpReplay, restore_dock, run_retarget
     from navigation.prototype import load_profile, open_session
     from robot.robot_interface import RobotInterface
+    from vla_episode import VLAEpisodeRecorder
 
     profile = load_profile(NAVIGATION_PROFILE) if args.navigate else None
     scene = profile.scene if profile else args.scene
@@ -85,9 +89,11 @@ def main():
     metrics = {"source_sha256": hashlib.sha256(args.source.read_bytes()).hexdigest(),
                "start_mode": "navigate" if profile else "fixed_dock"}
     phase = "navigation" if profile else "setup"
+    control_hz = load("robot")["control_hz"]
     try:
         context = (open_session(profile, viewer=args.gui, realtime=args.gui, position_tolerance=0.01)
-                   if profile else RobotInterface(scene, gui=args.gui, realtime=args.gui, cameras=False))
+                   if profile else RobotInterface(scene, gui=args.gui, realtime=args.gui, cameras=record_rgb,
+                                                  camera_hz=control_hz, sample_cameras_on_step=False))
         with context as run:
             if profile:
                 robot = run.robot
@@ -111,7 +117,8 @@ def main():
                 _camera_view(camera)
                 frames.mkdir()
             video = mujoco.Renderer(robot.model, height=480, width=640) if camera else nullcontext()
-            with video as renderer, (args.output / "trajectory.jsonl").open("w", encoding="utf-8") as trace:
+            episode = VLAEpisodeRecorder(args.output, control_hz, ROUND_TABLE_INSTRUCTION) if record_rgb else nullcontext()
+            with video as renderer, episode as recorder, (args.output / "trajectory.jsonl").open("w", encoding="utf-8") as trace:
                 frame = 0
 
                 def record(sample):
@@ -123,7 +130,10 @@ def main():
                         frame += 1
 
                 metrics.update(run_retarget(robot, replay, support_projection=not args.no_support_projection,
-                                            release_adapt=not args.no_release_adapt, on_sample=record))
+                                            release_adapt=not args.no_release_adapt, on_sample=record,
+                                            on_transition=recorder.record if recorder is not None else None))
+                if recorder is not None:
+                    recorder.finish(metrics)
     except (RuntimeError, TimeoutError, ValueError, InterruptedError) as error:
         metrics.update(passed=False, error=str(error))
     if not metrics["passed"]:

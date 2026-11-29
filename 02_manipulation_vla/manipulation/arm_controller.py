@@ -9,9 +9,25 @@ from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation
 
 ARM_JOINTS = ("lift", "arm", "wrist_yaw", "wrist_pitch", "wrist_roll")
+TELESCOPE_JOINTS = tuple(f"joint_arm_l{segment}" for segment in range(4))
+GRASP_CENTER = "link_grasp_center"
 
 
-def solve_ik(robot, target_pose):
+class UnreachablePoseError(ValueError):
+    """The bounded IK solve could not meet the requested pose tolerance."""
+
+
+def set_arm_qpos(data, targets):
+    """Set Stretch arm coordinates on scratch data for kinematics or planning."""
+    for name, value in targets.items():
+        if name == "arm":
+            for joint in TELESCOPE_JOINTS:
+                data.joint(joint).qpos[0] = value / len(TELESCOPE_JOINTS)
+        else:
+            data.joint(f"joint_{name}").qpos[0] = value
+
+
+def solve_ik(robot, target_pose, *, seed=None):
     """target_pose = {position: xyz [m], quaternion: optional wxyz}, world frame."""
     xyz = np.asarray(target_pose["position"], dtype=float)
     if xyz.shape != (3,) or not np.isfinite(xyz).all():
@@ -26,18 +42,14 @@ def solve_ik(robot, target_pose):
     model = robot.model
     data = mujoco.MjData(model)
     data.qpos[:] = robot.data.qpos
-    start = np.array([robot.get_state()["joints"][name] for name in ARM_JOINTS])
+    joints = robot.get_state()["joints"] if seed is None else seed
+    start = np.array([joints[name] for name in ARM_JOINTS])
     ranges = np.array([model.actuator(name).ctrlrange for name in ARM_JOINTS])
 
     def residual(q):
-        for name, value in zip(ARM_JOINTS, q):
-            if name == "arm":
-                for j in range(4):
-                    data.joint(f"joint_arm_l{j}").qpos[0] = value / 4
-            else:
-                data.joint("joint_" + name).qpos[0] = value
+        set_arm_qpos(data, dict(zip(ARM_JOINTS, q)))
         mujoco.mj_kinematics(model, data)
-        body = data.body("link_grasp_center")
+        body = data.body(GRASP_CENTER)
         position_error = body.xpos - xyz
         if target_rotation is None:
             return np.r_[position_error, 0.002 * (q - start)]
@@ -49,5 +61,7 @@ def solve_ik(robot, target_pose):
                            ftol=1e-9, xtol=1e-9, gtol=1e-9)
     error = residual(result.x)
     if np.linalg.norm(error[:3]) > 0.01 or (target_rotation and np.linalg.norm(error[3:]) > 0.03):
-        raise ValueError(f"Pose unreachable from this base pose; position error {np.linalg.norm(error[:3]):.3f} m")
+        raise UnreachablePoseError(
+            f"Pose unreachable from this base pose; position error {np.linalg.norm(error[:3]):.3f} m"
+        )
     return dict(zip(ARM_JOINTS, result.x.tolist()))

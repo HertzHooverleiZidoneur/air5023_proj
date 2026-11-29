@@ -121,8 +121,10 @@ def run_retarget(robot, replay, *, support_projection=True, release_adapt=True, 
     robot.move_base(0, 0)
     robot.set_gripper(open=True)
     joints = robot.get_state()["joints"]
-    robot.move_joints({name: value for name, value in joints.items() if name != "gripper"}, 0.25)
-    robot.hold(0.75)
+    # Servo feedback can be slightly beyond a joint limit when the base settles.
+    robot.set_joint_targets(**{name: float(np.clip(value, *robot.model.actuator(name).ctrlrange))
+                               for name, value in joints.items() if name != "gripper"})
+    robot.hold(1.0)
     initial_bottle = robot.get_object_pose("g1_bottle")["position"]
     contact = RoundTableContacts(robot)
     tracker = _PositionTracker(robot)

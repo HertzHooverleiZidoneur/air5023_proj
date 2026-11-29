@@ -3,6 +3,25 @@ import json
 from pathlib import Path
 
 
+def visual_red_cup(robot, metadata, output, instruction, *, on_phase):
+    from tasks.pick_red_cup import run
+
+    return run(robot, metadata, output, instruction, on_phase=on_phase,
+               strategy="visual", record_target_truth=False)
+
+
+def octo_red_cup(robot, metadata, output, instruction, *, on_phase, strategy="vla"):
+    from tasks.pick_red_cup import run
+    from vla.octo_policy import create_policy
+
+    return run(robot, metadata, output, instruction, on_phase=on_phase, strategy=strategy,
+               policy=create_policy(seed=metadata["policy_seed"]), record_target_truth=False)
+
+
+def hybrid_red_cup(robot, metadata, output, instruction, *, on_phase):
+    return octo_red_cup(robot, metadata, output, instruction, on_phase=on_phase, strategy="hybrid")
+
+
 def g1(robot, metadata, output, instruction, *, on_phase):
     from manipulation.tcp_retarget import TcpReplay, run_retarget
     output = Path(output)

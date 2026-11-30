@@ -1,6 +1,7 @@
 """Run the local Stretch Web Console."""
 
 import argparse
+from functools import partial
 import os
 from pathlib import Path
 import sys
@@ -19,6 +20,8 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--viewer", action="store_true", help="open the MuJoCo viewer")
     parser.add_argument("--no-cameras", action="store_true", help="skip head RGB snapshots")
+    parser.add_argument("--dynamic-navigation", action="store_true",
+                        help="Brake and replan around live LiDAR obstacles")
     parser.add_argument("--capture-dir", type=Path,
                         help="save a PNG camera snapshot after each arrival")
     args = parser.parse_args()
@@ -30,6 +33,7 @@ def main():
 
     profile = load_profile(args.profile)
     cameras = not args.no_cameras
+    open_session = partial(open_session, dynamic=args.dynamic_navigation)
     manager = open_session(profile, viewer=args.viewer, realtime=True, cameras=cameras)
     session = manager.__enter__()
     console = Console(profile, session, manager)

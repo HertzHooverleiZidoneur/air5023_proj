@@ -94,13 +94,23 @@
 
 栅格以 5 cm 分辨率投影 MuJoCo 碰撞几何，覆盖起点和目标附近的区域。净空检查使用机器人当前碰撞外形的包络圆，导航期间机械臂保持固定。可以直达时使用直线，否则用八邻域 A* 规划。底盘闭环使用 `RobotInterface.get_state()` 提供的仿真真值位姿，以 `move_base(v,w)` 执行，遇到不可达、净空不足或超时会发送零速。
 
-基线适用于平坦静态场景。碰撞包围盒可能让窄通道变得不可达，地图在任务开始时生成一次。动态避障和自动重规划待后续接入。
+基线适用于平坦静态场景。碰撞包围盒可能让窄通道变得不可达，地图在任务开始时生成一次。
 
 导航回归测试覆盖直行、绕障、堵塞、转向停车和超时。锁定版本的官方 Stretch 模型在简化 MuJoCo 场景中通过了直行、绕障和堵塞停车，绕行到点误差为 2.94 cm / 1.97°。
 
 ```bash
 .venv/bin/python -m pytest -q 05_benchmark/tests/test_navigation_core.py 05_benchmark/tests/test_grid_navigation.py
 ```
+
+## 自动选点、动态避障与重规划
+
+机器人用固定厨房地图定位，用实时 LiDAR 将临时障碍叠加到规划地图。受阻后先停车，再检查原路线，按需规划绕行或切换到调用方提供的备选点。所有候选暂时无路时，停车等待到本次导航的时限。
+
+通过 Web Console 测试手动目标时，在 `01_navigation/run_console.py` 启动命令中加入 `--viewer --dynamic-navigation`。加载带可拖动箱子的厨房配置后，先在 MuJoCo 把箱体水平拖到空闲通道上方，再在 Web Console 点对应的落地按钮。底盘 LiDAR 通过地面附近的扫描平面观测箱体。
+
+如果悬空箱体越过扫描平面并撞到机器人，Web Console 会通过 MuJoCo 的物理接触记录发出停车指令并终止这次导航。移开箱体后可重新下发目标。在地面上被 LiDAR 探测到的障碍会触发现有避障和重规划流程。命令行栅格导航使用 `--planner grid --localization slam --map-in <grids.json> --dynamic-navigation`。
+
+抓取任务可调用 [停靠点选择接口](navigation/goal_selection.py)，传入物品的世界坐标、台面范围和抓取可达性函数。把返回的首选与备选位姿交给启用动态避障的 [导航会话](navigation/grid_navigation.py)。会话返回成功到站的停靠位姿供抓取流程使用。
 
 ## Stretch Mini SLAM
 

@@ -12,7 +12,10 @@
     unreachable: '目标不可达', busy: '仿真被占用', error: '运行异常'
   };
   const phaseLabels = { align: '对准', track: '行驶', final_align: '终点对准',
-    docking: '直线停靠', 'acquiring station plane': '寻找工位平面', settling: '停稳', cancelling: '停稳' };
+    docking: '直线停靠', 'acquiring station plane': '寻找工位平面', settling: '停稳', cancelling: '停稳',
+    braking: '检测到障碍，正在停车', checking_original_route: '复核原路线',
+    waiting_for_clearance: '停车等待通道腾空', waiting_for_scan: '停车等待有效扫描',
+    planning: '正在规划新路线', contact_stop: '接触停机' };
   let pickedStation = null;
   let pickedGoal = null;
   let picking = false;
@@ -38,7 +41,9 @@
     cursor: $('#cursor-coordinate'), target: $('#target-coordinate'), start: $('#start-run'), cancel: $('#cancel-run'),
     panelError: $('#panel-error'), reset: $('#reset-sim'), poseX: $('#pose-x'), poseY: $('#pose-y'),
     poseYaw: $('#pose-yaw'), simTime: $('#sim-time'), sequence: $('#sequence'), footer: $('#footer-world'),
-    pick: $('#pick-goal'), scaleLabel: $('#scale-label'), scaleBar: $('#scale-bar')
+    pick: $('#pick-goal'), scaleLabel: $('#scale-label'), scaleBar: $('#scale-bar'),
+    boxControls: $('#manual-box-controls'), boxButtons: $('#manual-box-buttons'),
+    boxMessage: $('#manual-box-message')
   };
 
   function active(state = latestState) {
@@ -288,7 +293,8 @@
     const status = labels[state.status] || state.status || '未知状态';
     elements.status.textContent = status;
     elements.statusIndicator.className = `status-indicator ${active(state) ? 'busy' : ['error', 'unreachable', 'busy'].includes(state.status) ? 'error' : ['arrived', 'cancelled'].includes(state.status) ? 'active' : ''}`;
-    elements.phase.textContent = active(state) && state.phase ? (phaseLabels[state.phase] || state.phase) : '';
+    elements.phase.textContent = state.phase && (active(state) || state.phase === 'contact_stop')
+      ? (phaseLabels[state.phase] || state.phase) : '';
     const details = {
       idle: state.pose ? '选择目标，从当前位置继续。' : '选择地图位置或工位。',
       planning: '正在检查目标可达性。',
@@ -303,6 +309,8 @@
       error: '请检查本机仿真连接。',
     };
     elements.detail.textContent = state.detail || details[state.status] || '';
+    elements.boxMessage.textContent = state.box_message || '';
+    elements.boxMessage.hidden = !state.box_message;
     elements.poseX.textContent = state.pose ? fmt(state.pose.x) : '—';
     elements.poseY.textContent = state.pose ? fmt(state.pose.y) : '—';
     elements.poseYaw.textContent = state.pose ? fmt(state.pose.yaw * 180 / Math.PI, 1) : '—';
@@ -361,6 +369,16 @@
         button.addEventListener('click', () => setStation(name));
         stations.append(button);
       }
+      for (const [name, label] of Object.entries(view.map.manual_boxes || {})) {
+        const button = document.createElement('button');
+        button.className = 'map-pick';
+        button.type = 'button';
+        button.disabled = true;
+        button.textContent = `${label}落地`;
+        button.addEventListener('click', () => submitAction('/api/box/drop', { box: name }));
+        elements.boxButtons.append(button);
+      }
+      elements.boxControls.hidden = !elements.boxButtons.childElementCount;
       render(); resizeObserver = new ResizeObserver(render); resizeObserver.observe(canvas.parentElement);
       await poll();
     } catch (error) {
@@ -386,6 +404,9 @@
     const canCancel = active() && !['cancelling', 'resetting'].includes(latestState.status);
     elements.cancel.hidden = !canCancel;
     elements.cancel.disabled = !canCancel || actionInFlight || !stateConnected;
+    for (const button of elements.boxButtons.children) {
+      button.disabled = !stateConnected || actionInFlight || latestState?.status === 'resetting';
+    }
   }
 
   async function submitAction(path, payload) {

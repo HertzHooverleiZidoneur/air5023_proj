@@ -11,7 +11,8 @@ from pathlib import Path
 from threading import RLock
 from uuid import uuid4
 
-from .grid_navigation import GridNavigationError
+from .grid_navigation import GridNavigationError, NavigationBlocked
+from .manual_boxes import ManualBoxContact, ManualBoxes
 from .map_exports import rasterize
 from .tracking import Pose
 
@@ -33,18 +34,21 @@ class Console:
         self.command = None
         self.cancel_requested = False
         self.snapshot_png = None
+        self.manual_boxes = ManualBoxes(session)
+        self.pending_box_drops = {}
         self.state = self._initial_state("仿真已启动，等待导航目标。")
         raster = rasterize(profile.grid)
         self.map_data = dict(origin=raster.origin, resolution=raster.resolution,
                              width=raster.width, height=raster.height,
                              pixels=b64encode(raster.pixels).decode("ascii"),
                              stations={name: asdict(station.pose) for name, station in profile.stations.items()},
-                             keepouts=profile.keepouts, name=profile.name)
+                             keepouts=profile.keepouts, name=profile.name,
+                             manual_boxes=self.manual_boxes.controls())
 
     def _initial_state(self, detail):
         return dict(episode=uuid4().hex, id=None, status="idle", detail=detail, phase=None,
                     goal=None, path=[], trajectory=[], pose=asdict(self.session.pose),
-                    sim_time=float(self.session.robot.data.time), seq=0)
+                    sim_time=float(self.session.robot.data.time), seq=0, box_message="")
 
     def snapshot(self):
         with self.lock:
@@ -73,6 +77,16 @@ class Console:
         with self.lock:
             return self.cancel_requested
 
+    def drop_box(self, name):
+        with self.lock:
+            if self.state["status"] == "resetting":
+                raise RuntimeError("请等仿真重置结束。")
+            if name not in self.manual_boxes.boxes:
+                raise ValueError("请选择当前场景里的可移动箱子。")
+            self.pending_box_drops[name] = None
+            self.state["box_message"] = "正在放下箱子。"
+            return self.snapshot()
+
     def update(self, **values):
         with self.lock:
             self.state.update(values)
@@ -91,6 +105,8 @@ class Console:
                     self.session_manager = manager
                     with self.lock:
                         self.snapshot_png = None
+                        self.manual_boxes = ManualBoxes(self.session)
+                        self.pending_box_drops.clear()
                         self.state = self._initial_state("仿真已重置。")
                     continue
                 self._run(goal, self.profile.stations.get(label), capture_dir, cameras)
@@ -101,9 +117,16 @@ class Console:
 
     def _run(self, goal, station, capture_dir, cameras):
         try:
+            self.manual_boxes.check_contact()
             visit = self.session.go(goal, station=station, cancelled=self.cancelled,
                                     on_plan=lambda route: self.update(path=route.waypoints),
                                     on_update=self._progress)
+        except ManualBoxContact as error:
+            self.update(status="error", phase="contact_stop", detail=str(error))
+            return
+        except NavigationBlocked:
+            self.update(status="error", detail="受阻超时，底盘已停止。")
+            return
         except TimeoutError:
             self.update(status="error", detail="导航超时，底盘已停止。")
             return
@@ -142,6 +165,8 @@ class Console:
             manager.__exit__(None, None, None)
 
     def _progress(self, pose, phase=None):
+        if phase is not None:
+            self.manual_boxes.check_contact()
         with self.lock:
             self.state.update(pose=asdict(pose), sim_time=float(self.session.robot.data.time),
                               seq=self.state["seq"] + 1)
@@ -151,6 +176,10 @@ class Console:
                 trajectory = self.state["trajectory"]
                 if not trajectory or trajectory[-1] != point:
                     trajectory.append(point)
+            drops = tuple(self.pending_box_drops)
+            self.pending_box_drops.clear()
+        for name in drops:
+            self.update(box_message=self.manual_boxes.land(name))
 
     def _capture(self, directory):
         from PIL import Image
@@ -236,6 +265,8 @@ class Handler(BaseHTTPRequestHandler):
             return console.cancel(payload["id"])
         if self.path == "/api/reset" and not fields:
             return console.submit("reset")
+        if self.path == "/api/box/drop" and fields == {"box"} and isinstance(payload["box"], str):
+            return console.drop_box(payload["box"])
         raise ValueError("接口或请求无效。")
 
     def log_message(self, *_args):

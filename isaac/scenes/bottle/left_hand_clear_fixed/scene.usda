@@ -1,0 +1,15 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    subLayers = [@../realref_aligned/scene.usda@]
+)
+over "World"
+{
+    over "Capture"
+    {
+        over "TissuePack"
+        {
+            bool physics:kinematicEnabled = true
+        }
+    }
+}

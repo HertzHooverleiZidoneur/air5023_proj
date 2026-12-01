@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "unitreerobotics/unitree_ros": {
+      "commit": "157ff950351e5f535e03c5d85a16b7d594b3dbcc",
+      "license": "BSD-3-Clause",
+      "files": {
+        "LICENSE": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+        "robots/README.md": "050a0f10124938338da8d4c9b36de67b7c1fa404275bd11ae4f6e254ef9d4c7f",
+        "robots/g1_description/README.md": "44b09b105d13733d726bd8535b7a6ee92045dde07a412cf7963d7604559588fa",
+        "robots/g1_description/g1_29dof_mode_15.urdf": "3ffcc81f499a4600f2da99b83bbb58473feb7341e4b6ca2cb40eb1ba781faec3",
+        "robots/g1_description/meshes/head_link.STL": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+        "robots/g1_description/meshes/left_ankle_pitch_link.STL": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+        "robots/g1_description/meshes/left_ankle_roll_link.STL": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+        "robots/g1_description/meshes/left_elbow_link.STL": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+        "robots/g1_description/meshes/left_hip_pitch_link.STL": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+        "robots/g1_description/meshes/left_hip_roll_link.STL": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+        "robots/g1_description/meshes/left_hip_yaw_link.STL": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+        "robots/g1_description/meshes/left_knee_link.STL": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+        "robots/g1_description/meshes/left_rubber_hand.STL": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe",
+        "robots/g1_description/meshes/left_shoulder_pitch_link.STL": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+        "robots/g1_description/meshes/left_shoulder_roll_link.STL": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+        "robots/g1_description/meshes/left_shoulder_yaw_link.STL": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+        "robots/g1_description/meshes/left_wrist_pitch_link_5010.STL": "65c91c4681228f28ccb73d9fc7e853bc1c857da199352321e834e15f2cd7a7d4",
+        "robots/g1_description/meshes/left_wrist_roll_link_5010.STL": "b5be0d8d17b6db9f74323049ce6a0b8a7d95b2434a34805650cc22050f4992dd",
+        "robots/g1_description/meshes/left_wrist_yaw_link_5010.STL": "d020b9ef67b0899c98b77029d8de80a820c16dba0b7611d0cd7f85033d9241f1",
+        "robots/g1_description/meshes/logo_link.STL": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+        "robots/g1_description/meshes/pelvis_ver0529.STL": "9a249feb95d632aa648cd07757b2ccce6da36723875e7630fa75d66a4ae8f036",
+        "robots/g1_description/meshes/right_ankle_pitch_link.STL": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+        "robots/g1_description/meshes/right_ankle_roll_link.STL": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+        "robots/g1_description/meshes/right_elbow_link.STL": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+        "robots/g1_description/meshes/right_hip_pitch_link.STL": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+        "robots/g1_description/meshes/right_hip_roll_link.STL": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+        "robots/g1_description/meshes/right_hip_yaw_link.STL": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+        "robots/g1_description/meshes/right_knee_link.STL": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+        "robots/g1_description/meshes/right_rubber_hand.STL": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67",
+        "robots/g1_description/meshes/right_shoulder_pitch_link.STL": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+        "robots/g1_description/meshes/right_shoulder_roll_link.STL": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+        "robots/g1_description/meshes/right_shoulder_yaw_link.STL": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+        "robots/g1_description/meshes/right_wrist_pitch_link_5010.STL": "ac1110adfd93a10396bd32bba7b71ded5ccd757405b9e6d3d0b4ff53dea09582",
+        "robots/g1_description/meshes/right_wrist_roll_link_5010.STL": "458d62c3fcb63f526cd258397c7ac88350d50fd444f35646054cb0e2015a2042",
+        "robots/g1_description/meshes/right_wrist_yaw_link_5010.STL": "fe36d6fe3f09fb0bb27bf3027b4c388110505d3f46678b80afe2e198a5ea7922",
+        "robots/g1_description/meshes/torso_link_rev_1_0.STL": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723",
+        "robots/g1_description/meshes/waist_roll_link_rev_1_0.STL": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97",
+        "robots/g1_description/meshes/waist_yaw_link_rev_1_0.STL": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c",
+        "robots/g1_with_brainco_hand/g1_29dof_mode_15_brainco_hand.urdf": "6ae8280de78808fe6105524785d5e904763caa1c012747cd072844e4b856e879",
+        "robots/g1_with_brainco_hand/meshes/head_link.STL": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+        "robots/g1_with_brainco_hand/meshes/left_ankle_pitch_link.STL": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+        "robots/g1_with_brainco_hand/meshes/left_ankle_roll_link.STL": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+        "robots/g1_with_brainco_hand/meshes/left_base2_link.STL": "1a0ca805910d235ea1bab123fce8d05b951196421801a3aed9a9beddd9f88852",
+        "robots/g1_with_brainco_hand/meshes/left_base_link.STL": "d8851e50188ac14edba1552b37d4ccb8f61c0d7ad7338a8db9623512476e968b",
+        "robots/g1_with_brainco_hand/meshes/left_elbow_link.STL": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+        "robots/g1_with_brainco_hand/meshes/left_hip_pitch_link.STL": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+        "robots/g1_with_brainco_hand/meshes/left_hip_roll_link.STL": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+        "robots/g1_with_brainco_hand/meshes/left_hip_yaw_link.STL": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+        "robots/g1_with_brainco_hand/meshes/left_index_distal_Link.STL": "188a5ef9e447ee78932d072d3ced223a66990e8216b413f1a85f67bb3bd2ebd6",
+        "robots/g1_with_brainco_hand/meshes/left_index_proximal_Link.STL": "1fed32c1a8451282b314579eed3903a288a62524dc7d8b08464fb559261bb580",
+        "robots/g1_with_brainco_hand/meshes/left_index_tip_Link.STL": "9f5a11d72375073e8373a02ce604ca99abcb583074ba2f520510b48abc4c5b86",
+        "robots/g1_with_brainco_hand/meshes/left_knee_link.STL": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+        "robots/g1_with_brainco_hand/meshes/left_middle_distal_Link.STL": "cc4dec97e13c6be231b07f5d092e0d292a9a77c6a707062caf17d3602c22ad73",
+        "robots/g1_with_brainco_hand/meshes/left_middle_proximal_Link.STL": "50122ebf6e75698ba2c469efd58e07ad3f82b1a002728cd15802f1c435d54c0c",
+        "robots/g1_with_brainco_hand/meshes/left_middle_tip_Link.STL": "ef4ac885d12e603918722c22000a59827f168f276d9c41651ef0d94175113486",
+        "robots/g1_with_brainco_hand/meshes/left_pinky_distal_Link.STL": "a2f6a2150559d01e6f07a55cda141d3363de7e6e4259457740dee8afdb17b20f",
+        "robots/g1_with_brainco_hand/meshes/left_pinky_proximal_Link.STL": "9f1408568638fbbec4cf32507d4b233fbd8cdb9c862e07cc7da6cd826497caa6",
+        "robots/g1_with_brainco_hand/meshes/left_pinky_tip_Link.STL": "56eae1cc71cf6acab0a20c1a8e2e470c9ec96f520386c1ea22f10f51e2dbf758",
+        "robots/g1_with_brainco_hand/meshes/left_ring_distal_Link.STL": "100a748e3038ed3ce5969f0696133dd3bf9bfa6f1546287272cf44d76a3cacce",
+        "robots/g1_with_brainco_hand/meshes/left_ring_proximal_Link.STL": "77220c07d5bbc119cb828af89f35cb4cef755bbc98a1cae2dda846268ff59501",
+        "robots/g1_with_brainco_hand/meshes/left_ring_tip_Link.STL": "870a5b7890a41c8fb8e91cd0c4f74f01c64778bf33f29c135b0b0431a489cde1",
+        "robots/g1_with_brainco_hand/meshes/left_shoulder_pitch_link.STL": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+        "robots/g1_with_brainco_hand/meshes/left_shoulder_roll_link.STL": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+        "robots/g1_with_brainco_hand/meshes/left_shoulder_yaw_link.STL": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+        "robots/g1_with_brainco_hand/meshes/left_thumb_distal_Link.STL": "db9d74a4c4025b3d14fb2f67d3326c4be20002b1c51ef21971cc848d70be630e",
+        "robots/g1_with_brainco_hand/meshes/left_thumb_metacarpal_Link.STL": "415a75193e7773572b0df8a80fa4e1d187a67901a5ff381a89ee5b7df64735ea",
+        "robots/g1_with_brainco_hand/meshes/left_thumb_proximal_Link.STL": "191650b13c24d76d7cf58e4ba51e3a79ac07906db8639c557da5a98b87b5f316",
+        "robots/g1_with_brainco_hand/meshes/left_thumb_tip_Link.STL": "5177296e2426d118cc15ca74db26ebbdedf129f7a2b7c1194b2752f19e1fa3cd",
+        "robots/g1_with_brainco_hand/meshes/left_wrist_pitch_link.STL": "65c91c4681228f28ccb73d9fc7e853bc1c857da199352321e834e15f2cd7a7d4",
+        "robots/g1_with_brainco_hand/meshes/left_wrist_roll_link.STL": "b5be0d8d17b6db9f74323049ce6a0b8a7d95b2434a34805650cc22050f4992dd",
+        "robots/g1_with_brainco_hand/meshes/left_wrist_yaw_link.STL": "d020b9ef67b0899c98b77029d8de80a820c16dba0b7611d0cd7f85033d9241f1",
+        "robots/g1_with_brainco_hand/meshes/logo_link.STL": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+        "robots/g1_with_brainco_hand/meshes/pelvis_ver0529.STL": "9a249feb95d632aa648cd07757b2ccce6da36723875e7630fa75d66a4ae8f036",
+        "robots/g1_with_brainco_hand/meshes/right_ankle_pitch_link.STL": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+        "robots/g1_with_brainco_hand/meshes/right_ankle_roll_link.STL": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+        "robots/g1_with_brainco_hand/meshes/right_base2_link.STL": "1a0ca805910d235ea1bab123fce8d05b951196421801a3aed9a9beddd9f88852",
+        "robots/g1_with_brainco_hand/meshes/right_base_link.STL": "c506bceeb28732ea1220d4a62000064a0621994c4efe711c954cc6605abd4a34",
+        "robots/g1_with_brainco_hand/meshes/right_elbow_link.STL": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+        "robots/g1_with_brainco_hand/meshes/right_hip_pitch_link.STL": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+        "robots/g1_with_brainco_hand/meshes/right_hip_roll_link.STL": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+        "robots/g1_with_brainco_hand/meshes/right_hip_yaw_link.STL": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+        "robots/g1_with_brainco_hand/meshes/right_index_distal_link.STL": "a9f2ff38d27d39713915d41996a335a4a7f272b51f2b663fd253df4890d2ea7d",
+        "robots/g1_with_brainco_hand/meshes/right_index_proximal_link.STL": "94fdff414f1c29940495d1f0264a50621340cfc30f9b5365b3490d39ae367f2f",
+        "robots/g1_with_brainco_hand/meshes/right_index_tip.STL": "4af36131feedb7f83a695ff8e7d09a7e8893df96f971b2d363c0d359e3a82bbf",
+        "robots/g1_with_brainco_hand/meshes/right_knee_link.STL": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+        "robots/g1_with_brainco_hand/meshes/right_middle_distal_link.STL": "6ca6556cbe479398a4adece02ea2220f7088a237937f9129e6fa8f37a3f8d779",
+        "robots/g1_with_brainco_hand/meshes/right_middle_proximal_link.STL": "56d9f019bad093daf93a736596ab4e7d9b17fb3c79e2be4181d909958cf76a37",
+        "robots/g1_with_brainco_hand/meshes/right_middle_tip.STL": "844204b7bcf3de3ad500232e2e30ac15a8ec41728be281d0670c7ad1a2b09e34",
+        "robots/g1_with_brainco_hand/meshes/right_pinky_distal_link.STL": "0beaa421340096156daaa286364058f200b54bd81b079dd335169dd324ab3344",
+        "robots/g1_with_brainco_hand/meshes/right_pinky_proximal_link.STL": "1a4ba525880efd4da2bcdfd5d2d69a684a02f8c7c01f8e185adf23f47469d0f4",
+        "robots/g1_with_brainco_hand/meshes/right_pinky_tip.STL": "f632c67971d2d6dc8a5edcfcac4db8b3078e346540270bd89a9e9c783d304415",
+        "robots/g1_with_brainco_hand/meshes/right_ring_distal_link.STL": "0075e39ae91e99ca042036d183fc1c0216e703555be258f39ef1bdf1f055d969",
+        "robots/g1_with_brainco_hand/meshes/right_ring_proximal_link.STL": "7aa7601fd8360252144de4475e30575277f6ca20dc019e90c7df8ff9f2fc8074",
+        "robots/g1_with_brainco_hand/meshes/right_ring_tip.STL": "c3be3c69a1b7cba72d4b09c8ca4e04f3ad15ef2e47f8212bb547be7487f88022",
+        "robots/g1_with_brainco_hand/meshes/right_shoulder_pitch_link.STL": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+        "robots/g1_with_brainco_hand/meshes/right_shoulder_roll_link.STL": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+        "robots/g1_with_brainco_hand/meshes/right_shoulder_yaw_link.STL": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+        "robots/g1_with_brainco_hand/meshes/right_thumb_distal_link.STL": "4aeb45f261a9b9b0010856d45188c6fa5c1ca23485568f2d30728bc23bcf4e44",
+        "robots/g1_with_brainco_hand/meshes/right_thumb_metacarpal_link.STL": "bf007bb8ddfd1eda5eba12dc802d9d6ac5b4b183c93c4e1cc9b025a816cfb68b",
+        "robots/g1_with_brainco_hand/meshes/right_thumb_proximal_link.STL": "b1d8154a4f00bb6237b5553a64dda8ef0d9026a87d3d862a643f18284d17f472",
+        "robots/g1_with_brainco_hand/meshes/right_thumb_tip.STL": "b7c57cc3473e6709ffb95133274c7986adf23a812ff7afbf5d74dc8ccdc4dd45",
+        "robots/g1_with_brainco_hand/meshes/right_wrist_pitch_link.STL": "ac1110adfd93a10396bd32bba7b71ded5ccd757405b9e6d3d0b4ff53dea09582",
+        "robots/g1_with_brainco_hand/meshes/right_wrist_roll_link.STL": "458d62c3fcb63f526cd258397c7ac88350d50fd444f35646054cb0e2015a2042",
+        "robots/g1_with_brainco_hand/meshes/right_wrist_yaw_link.STL": "fe36d6fe3f09fb0bb27bf3027b4c388110505d3f46678b80afe2e198a5ea7922",
+        "robots/g1_with_brainco_hand/meshes/torso_link_rev_1_0.STL": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723",
+        "robots/g1_with_brainco_hand/meshes/waist_roll_link_rev_1_0.STL": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97",
+        "robots/g1_with_brainco_hand/meshes/waist_yaw_link_rev_1_0.STL": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c"
+      }
+    },
+    "BrainCoTech/brainco-description": {
+      "commit": "da568324b86b74538dd1e08479103faa90dd9647",
+      "tag": "20261025",
+      "license": "unconfirmed",
+      "files": {
+        ".gitattributes": "0de6561e0451eead66baed3b674b98a741d791533fc35e88aefec8620a217bfe",
+        "CONVERSION.md": "c17288f7c82b6e99445a582bf254fc7c26b177da39981de078dfe138008cb13d",
+        "README.md": "29cdb432fdf4c8bb8c7fb9c8987cc9e132eb5cf3a8370b11b3e630716b4b51fa",
+        "RELEASE_NOTES.md": "06eccf9aed6f7e5d04b5e6b74f1dabed2592932a3845f84ecb8810ec0d7e538d",
+        "revo2_system/meshes/hands/collision/left/left_base_link.STL": "340401f796bbac762cf85d53e6db4be02cce2f06b66fcf8d6ecb5ba883f06afd",
+        "revo2_system/meshes/hands/collision/left/left_index_distal_link.STL": "634d5c569628c3c2dbc92932065748ed830fb17ccf933959a5834b2759ab8acd",
+        "revo2_system/meshes/hands/collision/left/left_index_proximal_link.STL": "1fed32c1a8451282b314579eed3903a288a62524dc7d8b08464fb559261bb580",
+        "revo2_system/meshes/hands/collision/left/left_index_touch_link.STL": "821249c18a0cf66c87aa4029de1f0ce532f03e7a173c951a5121f2df3b301b52",
+        "revo2_system/meshes/hands/collision/left/left_middle_distal_link.STL": "e0ff6f648bbb7712bbc7f06bacdd3a574cac2e1bc2398383b57da2d76c88932a",
+        "revo2_system/meshes/hands/collision/left/left_middle_proximal_link.STL": "50122ebf6e75698ba2c469efd58e07ad3f82b1a002728cd15802f1c435d54c0c",
+        "revo2_system/meshes/hands/collision/left/left_middle_touch_link.STL": "c91b30341a816ac079ec1268c8427ca3a010356002a30b6847b2853a0edf1e6b",
+        "revo2_system/meshes/hands/collision/left/left_pinky_distal_link.STL": "d52822897dcc0de60fff7f2652a7d12a342b47905eff7555eaabcc1bcfcaeac4",
+        "revo2_system/meshes/hands/collision/left/left_pinky_proximal_link.STL": "9f1408568638fbbec4cf32507d4b233fbd8cdb9c862e07cc7da6cd826497caa6",
+        "revo2_system/meshes/hands/collision/left/left_pinky_touch_link.STL": "850ad4ad9daf4188aa17f96588fe5541fb0c70be10d714930b3cb816748258a0",
+        "revo2_system/meshes/hands/collision/left/left_ring_distal_link.STL": "c59b62ef04c9cb436f6a6bac5ae9be985eca0d538bc58380c40c00d16079d580",
+        "revo2_system/meshes/hands/collision/left/left_ring_proximal_link.STL": "77220c07d5bbc119cb828af89f35cb4cef755bbc98a1cae2dda846268ff59501",
+        "revo2_system/meshes/hands/collision/left/left_ring_touch_link.STL": "c2fb7d2c4fb0df91209ab7158d5f17ab59a7aa56522a9e91a3c3884a35ac6ae0",
+        "revo2_system/meshes/hands/collision/left/left_thumb_distal_link.STL": "99300669452dc8e34d5f62caf31c9c769077af45e0127511cd0c56967fe691a6",
+        "revo2_system/meshes/hands/collision/left/left_thumb_metacarpal_link.STL": "415a75193e7773572b0df8a80fa4e1d187a67901a5ff381a89ee5b7df64735ea",
+        "revo2_system/meshes/hands/collision/left/left_thumb_proximal_link.STL": "ccffe779ed683ec5c2f24e3776c11a127e341743142ddd8f275bfded76938da8",
+        "revo2_system/meshes/hands/collision/left/left_thumb_touch_link.STL": "e31a6aa8faf2be8a6bfc3f222ebe7cf59fb5266487d1d98b86a55a7a2524fc20",
+        "revo2_system/meshes/hands/collision/right/right_base_link.STL": "2754b59a9132a04a28cf5725d5478599218c9f7dd4b2e13329147e824211ec44",
+        "revo2_system/meshes/hands/collision/right/right_index_distal_link.STL": "44d4b12f55e85baf77685443aa1f38ae521130a58f0b742920f2a99abc1a1efb",
+        "revo2_system/meshes/hands/collision/right/right_index_proximal_link.STL": "94fdff414f1c29940495d1f0264a50621340cfc30f9b5365b3490d39ae367f2f",
+        "revo2_system/meshes/hands/collision/right/right_index_touch_link.STL": "a7f7b054539a858173b3e002be2df5ebc60a3e3d8bdf38e32f490a1475809251",
+        "revo2_system/meshes/hands/collision/right/right_middle_distal_link.STL": "8f11ee9addab1a1eab40fd765c21389e6f98397166ae5899dc83ddf66f871b3b",
+        "revo2_system/meshes/hands/collision/right/right_middle_proximal_link.STL": "56d9f019bad093daf93a736596ab4e7d9b17fb3c79e2be4181d909958cf76a37",
+        "revo2_system/meshes/hands/collision/right/right_middle_touch_link.STL": "1fdd83c56c7eccb38b1af2d75742f1681d6a4dff93e9f15a37173e22117fecf0",
+        "revo2_system/meshes/hands/collision/right/right_pinky_distal_link.STL": "14c25fb57059978594ea518860522ae401e3a3602d6a39297c52807620e30bac",
+        "revo2_system/meshes/hands/collision/right/right_pinky_proximal_link.STL": "1a4ba525880efd4da2bcdfd5d2d69a684a02f8c7c01f8e185adf23f47469d0f4",
+        "revo2_system/meshes/hands/collision/right/right_pinky_touch_link.STL": "96ed796046634fead6ac789be979e3b013c3a6d32ba866a31ea92f7c3ebf19ee",
+        "revo2_system/meshes/hands/collision/right/right_ring_distal_link.STL": "40acf67de96d432bbbc0a3eda7bbb292cbd2ea0c5f0c78a9b299cf360f3a9f07",
+        "revo2_system/meshes/hands/collision/right/right_ring_proximal_link.STL": "89c64252e891bc91567241b74de18d986e20e4e57d74cd10289d7171f6c57dc6",
+        "revo2_system/meshes/hands/collision/right/right_ring_touch_link.STL": "f9c0ac36994b014d25b7d5c292cbd39192e5146c8961ded1e8a9702e2d4e62c2",
+        "revo2_system/meshes/hands/collision/right/right_thumb_distal_link.STL": "f489da4e47935510ffba42016052318f123ef07360fdbbfaadcb0f7d8ddbe28f",
+        "revo2_system/meshes/hands/collision/right/right_thumb_metacarpal_link.STL": "15464fa122dddc49a56462898777e9e407f22b81abb03d10aba0d95f8fefc83a",
+        "revo2_system/meshes/hands/collision/right/right_thumb_proximal_link.STL": "17d6f8575ffdc49fd0c8a4525650180a6806ee3fc0a6485f0610040010aeed34",
+        "revo2_system/meshes/hands/collision/right/right_thumb_touch_link.STL": "184c29c27b46ea21df210a13af795c49569fcc1b36cd8b8ebe5aa66b4a0f5612",
+        "revo2_system/meshes/hands/visual/left/left_base_link.STL": "340401f796bbac762cf85d53e6db4be02cce2f06b66fcf8d6ecb5ba883f06afd",
+        "revo2_system/meshes/hands/visual/left/left_base_visual_link.STL": "d9d2558da8369d2f0993e46eed3d1e2a11b4927ab2b8c1731d460b72fea04e9e",
+        "revo2_system/meshes/hands/visual/left/left_index_distal_link.STL": "634d5c569628c3c2dbc92932065748ed830fb17ccf933959a5834b2759ab8acd",
+        "revo2_system/meshes/hands/visual/left/left_index_proximal_link.STL": "1fed32c1a8451282b314579eed3903a288a62524dc7d8b08464fb559261bb580",
+        "revo2_system/meshes/hands/visual/left/left_index_touch_link.STL": "821249c18a0cf66c87aa4029de1f0ce532f03e7a173c951a5121f2df3b301b52",
+        "revo2_system/meshes/hands/visual/left/left_middle_distal_link.STL": "e0ff6f648bbb7712bbc7f06bacdd3a574cac2e1bc2398383b57da2d76c88932a",
+        "revo2_system/meshes/hands/visual/left/left_middle_proximal_link.STL": "50122ebf6e75698ba2c469efd58e07ad3f82b1a002728cd15802f1c435d54c0c",
+        "revo2_system/meshes/hands/visual/left/left_middle_touch_link.STL": "c91b30341a816ac079ec1268c8427ca3a010356002a30b6847b2853a0edf1e6b",
+        "revo2_system/meshes/hands/visual/left/left_pinky_distal_link.STL": "d52822897dcc0de60fff7f2652a7d12a342b47905eff7555eaabcc1bcfcaeac4",
+        "revo2_system/meshes/hands/visual/left/left_pinky_proximal_link.STL": "9f1408568638fbbec4cf32507d4b233fbd8cdb9c862e07cc7da6cd826497caa6",
+        "revo2_system/meshes/hands/visual/left/left_pinky_touch_link.STL": "850ad4ad9daf4188aa17f96588fe5541fb0c70be10d714930b3cb816748258a0",
+        "revo2_system/meshes/hands/visual/left/left_ring_distal_link.STL": "c59b62ef04c9cb436f6a6bac5ae9be985eca0d538bc58380c40c00d16079d580",
+        "revo2_system/meshes/hands/visual/left/left_ring_proximal_link.STL": "77220c07d5bbc119cb828af89f35cb4cef755bbc98a1cae2dda846268ff59501",
+        "revo2_system/meshes/hands/visual/left/left_ring_touch_link.STL": "c2fb7d2c4fb0df91209ab7158d5f17ab59a7aa56522a9e91a3c3884a35ac6ae0",
+        "revo2_system/meshes/hands/visual/left/left_thumb_distal_link.STL": "99300669452dc8e34d5f62caf31c9c769077af45e0127511cd0c56967fe691a6",
+        "revo2_system/meshes/hands/visual/left/left_thumb_metacarpal_link.STL": "415a75193e7773572b0df8a80fa4e1d187a67901a5ff381a89ee5b7df64735ea",
+        "revo2_system/meshes/hands/visual/left/left_thumb_proximal_link.STL": "ccffe779ed683ec5c2f24e3776c11a127e341743142ddd8f275bfded76938da8",
+        "revo2_system/meshes/hands/visual/left/left_thumb_proximal_visual_link.STL": "bcd5279fb8a4d8ba4b06b3d302caa567fde9add81b057943cc6a445abb9e27b5",
+        "revo2_system/meshes/hands/visual/left/left_thumb_touch_link.STL": "e31a6aa8faf2be8a6bfc3f222ebe7cf59fb5266487d1d98b86a55a7a2524fc20",
+        "revo2_system/meshes/hands/visual/right/right_base_link.STL": "2754b59a9132a04a28cf5725d5478599218c9f7dd4b2e13329147e824211ec44",
+        "revo2_system/meshes/hands/visual/right/right_base_visual_link.STL": "7357830cda11d9749adc1e796aa0e493f8001ac2c21815d40fdc1406a3b3457c",
+        "revo2_system/meshes/hands/visual/right/right_index_distal_link.STL": "44d4b12f55e85baf77685443aa1f38ae521130a58f0b742920f2a99abc1a1efb",
+        "revo2_system/meshes/hands/visual/right/right_index_proximal_link.STL": "94fdff414f1c29940495d1f0264a50621340cfc30f9b5365b3490d39ae367f2f",
+        "revo2_system/meshes/hands/visual/right/right_index_touch_link.STL": "a7f7b054539a858173b3e002be2df5ebc60a3e3d8bdf38e32f490a1475809251",
+        "revo2_system/meshes/hands/visual/right/right_middle_distal_link.STL": "8f11ee9addab1a1eab40fd765c21389e6f98397166ae5899dc83ddf66f871b3b",
+        "revo2_system/meshes/hands/visual/right/right_middle_proximal_link.STL": "56d9f019bad093daf93a736596ab4e7d9b17fb3c79e2be4181d909958cf76a37",
+        "revo2_system/meshes/hands/visual/right/right_middle_touch_link.STL": "1fdd83c56c7eccb38b1af2d75742f1681d6a4dff93e9f15a37173e22117fecf0",
+        "revo2_system/meshes/hands/visual/right/right_pinky_distal_link.STL": "14c25fb57059978594ea518860522ae401e3a3602d6a39297c52807620e30bac",
+        "revo2_system/meshes/hands/visual/right/right_pinky_proximal_link.STL": "1a4ba525880efd4da2bcdfd5d2d69a684a02f8c7c01f8e185adf23f47469d0f4",
+        "revo2_system/meshes/hands/visual/right/right_pinky_touch_link.STL": "96ed796046634fead6ac789be979e3b013c3a6d32ba866a31ea92f7c3ebf19ee",
+        "revo2_system/meshes/hands/visual/right/right_ring_distal_link.STL": "40acf67de96d432bbbc0a3eda7bbb292cbd2ea0c5f0c78a9b299cf360f3a9f07",
+        "revo2_system/meshes/hands/visual/right/right_ring_proximal_link.STL": "89c64252e891bc91567241b74de18d986e20e4e57d74cd10289d7171f6c57dc6",
+        "revo2_system/meshes/hands/visual/right/right_ring_touch_link.STL": "f9c0ac36994b014d25b7d5c292cbd39192e5146c8961ded1e8a9702e2d4e62c2",
+        "revo2_system/meshes/hands/visual/right/right_thumb_distal_link.STL": "f489da4e47935510ffba42016052318f123ef07360fdbbfaadcb0f7d8ddbe28f",
+        "revo2_system/meshes/hands/visual/right/right_thumb_metacarpal_link.STL": "15464fa122dddc49a56462898777e9e407f22b81abb03d10aba0d95f8fefc83a",
+        "revo2_system/meshes/hands/visual/right/right_thumb_proximal_visual_link.STL": "0c415499f0b28609062d1364cd2500cd801a5f4e6a8a2083ae82b8a870404495",
+        "revo2_system/meshes/hands/visual/right/right_thumb_touch_link.STL": "184c29c27b46ea21df210a13af795c49569fcc1b36cd8b8ebe5aa66b4a0f5612",
+        "revo2_system/urdf/revo2_left.urdf": "35b4d93daeb84c5732ecec0cc5c64fffb554ffc2ae04bde2e962cf36d4e5d2a8",
+        "revo2_system/urdf/revo2_right.urdf": "3c4d1a5fe7b4a791f992cdc6fb55e61a50f6da7f2a1122ace356b977cec229df"
+      }
+    },
+    "unitreerobotics/unitree_model": {
+      "commit": "b6a8942b0803b6c137e58cef12beb4b03e4a2fa7",
+      "license": "BSD-3-Clause",
+      "files": {
+        ".gitattributes": "ebe7f0cf72c35e99f0851b7cc93d3d463f5a9a30cc721b715dd0ce0ba215fd0d",
+        "G1/29dof/usd/g1_29dof_rev_1_0/configuration/g1_29dof_rev_1_0_base.usd": "d9768c942783ae0932f0c3db3558d5283b9a93ba0e561d15d8984f548aa2a65d",
+        "G1/29dof/usd/g1_29dof_rev_1_0/configuration/g1_29dof_rev_1_0_physics.usd": "cde4ff0378183e4e2063df1fdcad4060df8247eaf1da777f45e2adea0b6dde22",
+        "G1/29dof/usd/g1_29dof_rev_1_0/configuration/g1_29dof_rev_1_0_sensor.usd": "5115364b53bffbb37007af0fd1038336679b66abdae134bc87d0fca9829f9b60",
+        "G1/29dof/usd/g1_29dof_rev_1_0/g1_29dof_rev_1_0.usd": "cfed730bb043c42708260f25bf3bdf49ac80deed5d5a49384721b8e01059a96e",
+        "LICENSE": "d62cbfaf8906d8d8d2315dc43f375165a2b76a8fb56cfedecc28929ec2e83752",
+        "README.md": "19325fc0e5a860e254ca41428fb33b208e3e84129e2e998107009de18facb85c"
+      }
+    },
+    "BrainCoTech/unitree-g1-brainco-hand": {
+      "commit": "e93b3693e3dad5dd1bedb7f2a5999b5990aa0b3a",
+      "license": "unconfirmed",
+      "files": {
+        "README.md": "69afca348b56cd2905e524fe0d043590a80062fd3eda4303846c353fade4125d",
+        "brainco_ws/src/control_py/control_py/state_manager/robot_control.py": "383e1b2eb86b557435f36e7c97a1cbfd5983dfe56f722b8a7c1fac29be7e75a1",
+        "ros2_stark_ws/src/ros2_stark_controller_new/src/stark_common.cpp": "7ccefac8c6c2ebd04967f245b8446d9d3a26a89c7ad4da624739eabd7cb880a4",
+        "ros2_stark_ws/src/ros2_stark_controller_new/src/stark_node.cpp": "975a3120c6169a01fc05480af843d8791b26beda1fabee71d33cc2ceb40ec669",
+        "ros2_stark_ws/src/ros2_stark_msgs/msg/MotorStatus.msg": "4d7c3a43fa63c05ff17ca2368bc1d7c064b013522852109632a9adc13aed9e1c",
+        "ros2_stark_ws/src/ros2_stark_msgs/msg/SetMotorMulti.msg": "abfbb89af00d26d839656ce27af58593a7dfbb938e92573eb614ffcb39c4fcf6",
+        "tutorials/README_01_pre_setup_en.md": "aec1261b1f0d97f15b1bcbea9c947c14887c27e79d1e3299e7f5ba783051a1a4",
+        "tutorials/README_03_unitree_setup_en.md": "5a7b86b907544fb20651bbfe16ab84b32b3b3cfc0f5ba7fa7ef200becf8084d8"
+      }
+    },
+    "BrainCoTech/brainco-hand-sdk": {
+      "commit": "6c9226ca030ae7650b1b27db98407e27eba4d185",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "dbbdf2ef21a5e9478db99261dd0045f763440d880f9e3619202e27b2f8033abc",
+        "README.md": "08b202ff94c59289c4a25665f9523b522f10a38b9bf9c84342b0c7c0ff03f85e",
+        "python/demo/README.md": "58e5d64650dc0cf78d334463af42d8a680cdc6ec55624290880019f30bd199ec",
+        "python/demo/hand_demo.py": "e3bc42e32897d120383b6d8dccdb614b2194023f5eae7deddea44bea8896114a"
+      }
+    }
+  },
+  "models": {
+    "g1_body": {
+      "repository": "unitreerobotics/unitree_ros",
+      "path": "robots/g1_description/g1_29dof_mode_15.urdf",
+      "root_link": "pelvis",
+      "expected_joint_counts": {
+        "driven": 29,
+        "mimic": 0,
+        "zero_travel": 0,
+        "fixed": 8
+      }
+    },
+    "g1_revo2": {
+      "repository": "unitreerobotics/unitree_ros",
+      "path": "robots/g1_with_brainco_hand/g1_29dof_mode_15_brainco_hand.urdf",
+      "root_link": "pelvis",
+      "expected_joint_counts": {
+        "driven": 41,
+        "mimic": 10,
+        "zero_travel": 10,
+        "fixed": 10
+      }
+    },
+    "revo2_left": {
+      "repository": "BrainCoTech/brainco-description",
+      "path": "revo2_system/urdf/revo2_left.urdf",
+      "root_link": "world",
+      "expected_joint_counts": {
+        "driven": 6,
+        "mimic": 5,
+        "zero_travel": 0,
+        "fixed": 11
+      }
+    },
+    "revo2_right": {
+      "repository": "BrainCoTech/brainco-description",
+      "path": "revo2_system/urdf/revo2_right.urdf",
+      "root_link": "world",
+      "expected_joint_counts": {
+        "driven": 6,
+        "mimic": 5,
+        "zero_travel": 0,
+        "fixed": 11
+      }
+    }
+  },
+  "g1_reference_usd": {
+    "repository": "unitreerobotics/unitree_model",
+    "mode_machine": 5,
+    "entrypoint": "G1/29dof/usd/g1_29dof_rev_1_0/g1_29dof_rev_1_0.usd",
+    "layers": [
+      "G1/29dof/usd/g1_29dof_rev_1_0/configuration/g1_29dof_rev_1_0_base.usd",
+      "G1/29dof/usd/g1_29dof_rev_1_0/configuration/g1_29dof_rev_1_0_physics.usd",
+      "G1/29dof/usd/g1_29dof_rev_1_0/configuration/g1_29dof_rev_1_0_sensor.usd"
+    ]
+  },
+  "revo2_modbus": {
+    "documentation": "https://www.brainco-hz.com/docs/revolimb-hand/en/revo2/modbus_foundation.html#finger-maximum-minimum-value-settings-938-944",
+    "edition": "basic",
+    "channels": [
+      {
+        "index": 0,
+        "name": "thumb_flex",
+        "joint_suffix": "thumb_proximal_joint",
+        "nominal_range_degrees": [
+          0,
+          59
+        ]
+      },
+      {
+        "index": 1,
+        "name": "thumb_aux",
+        "joint_suffix": "thumb_metacarpal_joint",
+        "nominal_range_degrees": [
+          0,
+          90
+        ]
+      },
+      {
+        "index": 2,
+        "name": "index",
+        "joint_suffix": "index_proximal_joint",
+        "nominal_range_degrees": [
+          0,
+          81
+        ]
+      },
+      {
+        "index": 3,
+        "name": "middle",
+        "joint_suffix": "middle_proximal_joint",
+        "nominal_range_degrees": [
+          0,
+          81
+        ]
+      },
+      {
+        "index": 4,
+        "name": "ring",
+        "joint_suffix": "ring_proximal_joint",
+        "nominal_range_degrees": [
+          0,
+          81
+        ]
+      },
+      {
+        "index": 5,
+        "name": "pinky",
+        "joint_suffix": "pinky_proximal_joint",
+        "nominal_range_degrees": [
+          0,
+          81
+        ]
+      }
+    ]
+  }
+}

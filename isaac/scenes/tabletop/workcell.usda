@@ -1,0 +1,213 @@
+#usda 1.0
+(
+    defaultPrim = "Workcell"
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Workcell"
+{
+    def Scope "Materials"
+    {
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </Workcell/Materials/Floor/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.22, 0.27, 0.33)
+                float inputs:roughness = 0.82
+                token outputs:surface
+            }
+        }
+        def Material "Frame"
+        {
+            token outputs:surface.connect = </Workcell/Materials/Frame/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.055, 0.078, 0.10)
+                float inputs:metallic = 0.35
+                float inputs:roughness = 0.38
+                token outputs:surface
+            }
+        }
+        def Material "Tabletop"
+        {
+            token outputs:surface.connect = </Workcell/Materials/Tabletop/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.38, 0.42, 0.44)
+                float inputs:roughness = 0.52
+                token outputs:surface
+            }
+        }
+        def Material "Block"
+        {
+            token outputs:surface.connect = </Workcell/Materials/Block/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.92, 0.17, 0.025)
+                float inputs:roughness = 0.42
+                token outputs:surface
+            }
+        }
+        def Material "Tray"
+        {
+            token outputs:surface.connect = </Workcell/Materials/Tray/Surface.outputs:surface>
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.030, 0.29, 0.29)
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+        }
+        def Material "Contact" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.46
+            float physics:staticFriction = 0.60
+            float physics:restitution = 0.02
+        }
+    }
+
+    def Cube "Floor" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (0, 0, -0.075)
+        double3 xformOp:scale = (16, 16, 0.15)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        rel material:binding = </Workcell/Materials/Floor>
+    }
+
+    def Xform "Table" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Workcell/Materials/Frame>
+
+        def Cube "Top" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 1
+            double3 xformOp:translate = (0.62, 0, 0.83)
+            double3 xformOp:scale = (0.46, 0.90, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </Workcell/Materials/Tabletop>
+            rel material:binding:physics = </Workcell/Materials/Contact>
+        }
+        def Cube "LegNearLeft" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 1
+            double3 xformOp:translate = (0.426, 0.414, 0.405)
+            double3 xformOp:scale = (0.044, 0.044, 0.81)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "LegNearRight" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 1
+            double3 xformOp:translate = (0.426, -0.414, 0.405)
+            double3 xformOp:scale = (0.044, 0.044, 0.81)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "LegFarLeft" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 1
+            double3 xformOp:translate = (0.814, 0.414, 0.405)
+            double3 xformOp:scale = (0.044, 0.044, 0.81)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "LegFarRight" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            double size = 1
+            double3 xformOp:translate = (0.814, -0.414, 0.405)
+            double3 xformOp:scale = (0.044, 0.044, 0.81)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+        def Cube "Crossbar"
+        {
+            double size = 1
+            double3 xformOp:translate = (0.814, 0, 0.11)
+            double3 xformOp:scale = (0.038, 0.81, 0.034)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Cube "Tray" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+    )
+    {
+        double size = 1
+        double3 xformOp:translate = (0.71, 0.27, 0.861)
+        double3 xformOp:scale = (0.19, 0.25, 0.022)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        rel material:binding = </Workcell/Materials/Tray>
+    }
+
+    def Xform "Block" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 0.036
+        double3 xformOp:translate = (0.568, -0.210, 0.985)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+
+        def Cube "Visual" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double size = 0.05
+            float3[] extent = [(-0.025, -0.025, -0.025), (0.025, 0.025, 0.025)]
+            rel material:binding = </Workcell/Materials/Block>
+        }
+        def Cube "Collider" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 0.05
+            uniform token purpose = "guide"
+            rel material:binding:physics = </Workcell/Materials/Contact>
+        }
+    }
+
+    def Scope "Lights"
+    {
+        def DomeLight "Ambient"
+        {
+            color3f inputs:color = (0.84, 0.91, 1)
+            float inputs:intensity = 410
+        }
+        def DistantLight "Key"
+        {
+            float inputs:angle = 6
+            color3f inputs:color = (1, 0.93, 0.84)
+            float inputs:intensity = 1750
+            float3 xformOp:rotateXYZ = (27, -31, -16)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+        def DistantLight "Rim"
+        {
+            float inputs:angle = 10
+            color3f inputs:color = (0.73, 0.84, 1)
+            float inputs:intensity = 740
+            float3 xformOp:rotateXYZ = (-34, 39, 0)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+}

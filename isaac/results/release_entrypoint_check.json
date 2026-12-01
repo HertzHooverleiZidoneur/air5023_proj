@@ -1,0 +1,26 @@
+{
+  "result": "local release entry point passed with original inputs",
+  "layout": "g1_0107",
+  "uses_public_placeholder_textures": false,
+  "policy_inference_calls": 54,
+  "left_external_contact_ticks": {},
+  "success": true,
+  "lift_interval_s": [
+    17.958333333333336,
+    18.708333333333336
+  ],
+  "lift_duration_s": 0.75,
+  "max_bottle_origin_rise_cm": 4.901254177093506,
+  "upright_table_only_interval_s": [
+    21.083333333333336,
+    26.0
+  ],
+  "upright_table_only_duration_s": 4.916666666666664,
+  "final_tilt_deg": 0.05826805144315077,
+  "final_xy_offset_cm": 10.095980013068415,
+  "last_upright_second_max_drift_mm": 0.02063319620315819,
+  "terminal_speed_mps": 0.00023700491890693424,
+  "final_contacts": [
+    "/World/envs/env_0/Capture/Table/SupportCollision"
+  ]
+}

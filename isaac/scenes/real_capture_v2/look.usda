@@ -1,0 +1,595 @@
+#usda 1.0
+
+def "World"
+{
+    def "V2VisualMaterials"
+    {
+        def Material "Revo2SpaceGray"
+        {
+            token outputs:surface.connect = </World/V2VisualMaterials/Revo2SpaceGray/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.135, 0.149, 0.167)
+                float inputs:metallic = 0.55
+                float inputs:roughness = 0.37
+                token outputs:surface
+            }
+        }
+
+        def Material "Revo2GrayLink"
+        {
+            token outputs:surface.connect = </World/V2VisualMaterials/Revo2GrayLink/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.076, 0.086, 0.102)
+                float inputs:metallic = 0.39
+                float inputs:roughness = 0.41
+                token outputs:surface
+            }
+        }
+
+        def Material "Revo2GraphiteTips"
+        {
+            token outputs:surface.connect = </World/V2VisualMaterials/Revo2GraphiteTips/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.029, 0.032, 0.038)
+                float inputs:metallic = 0.08
+                float inputs:roughness = 0.63
+                token outputs:surface
+            }
+        }
+
+        def Material "MatteTissue"
+        {
+            token outputs:surface.connect = </World/V2VisualMaterials/MatteTissue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.82, 0.83, 0.825)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.89
+                token outputs:surface
+            }
+        }
+
+        def Material "TissueFoldEdge"
+        {
+            token outputs:surface.connect = </World/V2VisualMaterials/TissueFoldEdge/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9, 0.895, 0.88)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.86
+                token outputs:surface
+            }
+        }
+    }
+
+    over "Robot"
+    {
+        over "Geometry"
+        {
+            over "pelvis"
+            {
+                over "waist_yaw_link"
+                {
+                    over "waist_roll_link"
+                    {
+                        over "torso_link"
+                        {
+                            over "left_shoulder_pitch_link"
+                            {
+                                over "left_shoulder_roll_link"
+                                {
+                                    over "left_shoulder_yaw_link"
+                                    {
+                                        over "left_elbow_link"
+                                        {
+                                            over "left_wrist_roll_link"
+                                            {
+                                                over "left_wrist_pitch_link"
+                                                {
+                                                    over "left_wrist_yaw_link"
+                                                    {
+                                                        over "left_base_link"
+                                                        {
+                                                            over "left_thumb_metacarpal_Link"
+                                                            {
+                                                                over "left_thumb_proximal_Link"
+                                                                {
+                                                                    over "left_thumb_distal_Link"
+                                                                    {
+                                                                        over "left_thumb_tip_Link"
+                                                                        {
+                                                                            over "left_thumb_tip_Link" (
+                                                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                            )
+                                                                            {
+                                                                                rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                    bindMaterialAs = "strongerThanDescendants"
+                                                                                )
+                                                                            }
+                                                                        }
+
+                                                                        over "left_thumb_distal_Link" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "left_thumb_proximal_Link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "left_thumb_metacarpal_Link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "left_index_proximal_Link"
+                                                            {
+                                                                over "left_index_distal_Link"
+                                                                {
+                                                                    over "left_index_tip_Link"
+                                                                    {
+                                                                        over "left_index_tip_Link" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "left_index_distal_Link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "left_index_proximal_Link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "left_middle_proximal_Link"
+                                                            {
+                                                                over "left_middle_distal_Link"
+                                                                {
+                                                                    over "left_middle_tip_Link"
+                                                                    {
+                                                                        over "left_middle_tip_Link" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "left_middle_distal_Link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "left_middle_proximal_Link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "left_ring_proximal_Link"
+                                                            {
+                                                                over "left_ring_distal_Link"
+                                                                {
+                                                                    over "left_ring_tip_Link"
+                                                                    {
+                                                                        over "left_ring_tip_Link" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "left_ring_distal_Link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "left_ring_proximal_Link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "left_pinky_proximal_Link"
+                                                            {
+                                                                over "left_pinky_distal_Link"
+                                                                {
+                                                                    over "left_pinky_tip_Link"
+                                                                    {
+                                                                        over "left_pinky_tip_Link" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "left_pinky_distal_Link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "left_pinky_proximal_Link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "left_base_link" (
+                                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                                            )
+                                                            {
+                                                                rel material:binding = </World/V2VisualMaterials/Revo2SpaceGray> (
+                                                                    bindMaterialAs = "strongerThanDescendants"
+                                                                )
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            over "right_shoulder_pitch_link"
+                            {
+                                over "right_shoulder_roll_link"
+                                {
+                                    over "right_shoulder_yaw_link"
+                                    {
+                                        over "right_elbow_link"
+                                        {
+                                            over "right_wrist_roll_link"
+                                            {
+                                                over "right_wrist_pitch_link"
+                                                {
+                                                    over "right_wrist_yaw_link"
+                                                    {
+                                                        over "right_base_link"
+                                                        {
+                                                            over "right_thumb_metacarpal_link"
+                                                            {
+                                                                over "right_thumb_proximal_link"
+                                                                {
+                                                                    over "right_thumb_distal_link"
+                                                                    {
+                                                                        over "right_thumb_tip"
+                                                                        {
+                                                                            over "right_thumb_tip" (
+                                                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                            )
+                                                                            {
+                                                                                rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                    bindMaterialAs = "strongerThanDescendants"
+                                                                                )
+                                                                            }
+                                                                        }
+
+                                                                        over "right_thumb_distal_link" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "right_thumb_proximal_link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "right_thumb_metacarpal_link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "right_index_proximal_link"
+                                                            {
+                                                                over "right_index_distal_link"
+                                                                {
+                                                                    over "right_index_tip"
+                                                                    {
+                                                                        over "right_index_tip" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "right_index_distal_link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "right_index_proximal_link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "right_middle_proximal_link"
+                                                            {
+                                                                over "right_middle_distal_link"
+                                                                {
+                                                                    over "right_middle_tip"
+                                                                    {
+                                                                        over "right_middle_tip" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "right_middle_distal_link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "right_middle_proximal_link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "right_ring_proximal_link"
+                                                            {
+                                                                over "right_ring_distal_link"
+                                                                {
+                                                                    over "right_ring_tip"
+                                                                    {
+                                                                        over "right_ring_tip" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "right_ring_distal_link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "right_ring_proximal_link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "right_pinky_proximal_link"
+                                                            {
+                                                                over "right_pinky_distal_link"
+                                                                {
+                                                                    over "right_pinky_tip"
+                                                                    {
+                                                                        over "right_pinky_tip" (
+                                                                            prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                        )
+                                                                        {
+                                                                            rel material:binding = </World/V2VisualMaterials/Revo2GraphiteTips> (
+                                                                                bindMaterialAs = "strongerThanDescendants"
+                                                                            )
+                                                                        }
+                                                                    }
+
+                                                                    over "right_pinky_distal_link" (
+                                                                        prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                    )
+                                                                    {
+                                                                        rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                            bindMaterialAs = "strongerThanDescendants"
+                                                                        )
+                                                                    }
+                                                                }
+
+                                                                over "right_pinky_proximal_link" (
+                                                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                                                )
+                                                                {
+                                                                    rel material:binding = </World/V2VisualMaterials/Revo2GrayLink> (
+                                                                        bindMaterialAs = "strongerThanDescendants"
+                                                                    )
+                                                                }
+                                                            }
+
+                                                            over "right_base_link" (
+                                                                prepend apiSchemas = ["MaterialBindingAPI"]
+                                                            )
+                                                            {
+                                                                rel material:binding = </World/V2VisualMaterials/Revo2SpaceGray> (
+                                                                    bindMaterialAs = "strongerThanDescendants"
+                                                                )
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    def "Capture"
+    {
+        def "TissuePack"
+        {
+            over "WhiteFold"
+            {
+                custom token visibility = "invisible"
+            }
+
+            over "RaisedFold"
+            {
+                custom token visibility = "invisible"
+            }
+
+            def Mesh "V2TissueSheet" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                float3[] extent = [(-0.07157329, -0.0455, 0.03664719), (0.070599355, 0.0185, 0.06088605)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 1, 30, 29, 1, 2, 31, 30, 2, 3, 32, 31, 3, 4, 33, 32, 4, 5, 34, 33, 5, 6, 35, 34, 6, 7, 36, 35, 7, 8, 37, 36, 8, 9, 38, 37, 9, 10, 39, 38, 10, 11, 40, 39, 11, 12, 41, 40, 12, 13, 42, 41, 13, 14, 43, 42, 14, 15, 44, 43, 15, 16, 45, 44, 16, 17, 46, 45, 17, 18, 47, 46, 18, 19, 48, 47, 19, 20, 49, 48, 20, 21, 50, 49, 21, 22, 51, 50, 22, 23, 52, 51, 23, 24, 53, 52, 24, 25, 54, 53, 25, 26, 55, 54, 26, 27, 56, 55, 27, 28, 57, 56, 29, 30, 59, 58, 30, 31, 60, 59, 31, 32, 61, 60, 32, 33, 62, 61, 33, 34, 63, 62, 34, 35, 64, 63, 35, 36, 65, 64, 36, 37, 66, 65, 37, 38, 67, 66, 38, 39, 68, 67, 39, 40, 69, 68, 40, 41, 70, 69, 41, 42, 71, 70, 42, 43, 72, 71, 43, 44, 73, 72, 44, 45, 74, 73, 45, 46, 75, 74, 46, 47, 76, 75, 47, 48, 77, 76, 48, 49, 78, 77, 49, 50, 79, 78, 50, 51, 80, 79, 51, 52, 81, 80, 52, 53, 82, 81, 53, 54, 83, 82, 54, 55, 84, 83, 55, 56, 85, 84, 56, 57, 86, 85, 58, 59, 88, 87, 59, 60, 89, 88, 60, 61, 90, 89, 61, 62, 91, 90, 62, 63, 92, 91, 63, 64, 93, 92, 64, 65, 94, 93, 65, 66, 95, 94, 66, 67, 96, 95, 67, 68, 97, 96, 68, 69, 98, 97, 69, 70, 99, 98, 70, 71, 100, 99, 71, 72, 101, 100, 72, 73, 102, 101, 73, 74, 103, 102, 74, 75, 104, 103, 75, 76, 105, 104, 76, 77, 106, 105, 77, 78, 107, 106, 78, 79, 108, 107, 79, 80, 109, 108, 80, 81, 110, 109, 81, 82, 111, 110, 82, 83, 112, 111, 83, 84, 113, 112, 84, 85, 114, 113, 85, 86, 115, 114, 87, 88, 117, 116, 88, 89, 118, 117, 89, 90, 119, 118, 90, 91, 120, 119, 91, 92, 121, 120, 92, 93, 122, 121, 93, 94, 123, 122, 94, 95, 124, 123, 95, 96, 125, 124, 96, 97, 126, 125, 97, 98, 127, 126, 98, 99, 128, 127, 99, 100, 129, 128, 100, 101, 130, 129, 101, 102, 131, 130, 102, 103, 132, 131, 103, 104, 133, 132, 104, 105, 134, 133, 105, 106, 135, 134, 106, 107, 136, 135, 107, 108, 137, 136, 108, 109, 138, 137, 109, 110, 139, 138, 110, 111, 140, 139, 111, 112, 141, 140, 112, 113, 142, 141, 113, 114, 143, 142, 114, 115, 144, 143, 116, 117, 146, 145, 117, 118, 147, 146, 118, 119, 148, 147, 119, 120, 149, 148, 120, 121, 150, 149, 121, 122, 151, 150, 122, 123, 152, 151, 123, 124, 153, 152, 124, 125, 154, 153, 125, 126, 155, 154, 126, 127, 156, 155, 127, 128, 157, 156, 128, 129, 158, 157, 129, 130, 159, 158, 130, 131, 160, 159, 131, 132, 161, 160, 132, 133, 162, 161, 133, 134, 163, 162, 134, 135, 164, 163, 135, 136, 165, 164, 136, 137, 166, 165, 137, 138, 167, 166, 138, 139, 168, 167, 139, 140, 169, 168, 140, 141, 170, 169, 141, 142, 171, 170, 142, 143, 172, 171, 143, 144, 173, 172, 145, 146, 175, 174, 146, 147, 176, 175, 147, 148, 177, 176, 148, 149, 178, 177, 149, 150, 179, 178, 150, 151, 180, 179, 151, 152, 181, 180, 152, 153, 182, 181, 153, 154, 183, 182, 154, 155, 184, 183, 155, 156, 185, 184, 156, 157, 186, 185, 157, 158, 187, 186, 158, 159, 188, 187, 159, 160, 189, 188, 160, 161, 190, 189, 161, 162, 191, 190, 162, 163, 192, 191, 163, 164, 193, 192, 164, 165, 194, 193, 165, 166, 195, 194, 166, 167, 196, 195, 167, 168, 197, 196, 168, 169, 198, 197, 169, 170, 199, 198, 170, 171, 200, 199, 171, 172, 201, 200, 172, 173, 202, 201, 174, 175, 204, 203, 175, 176, 205, 204, 176, 177, 206, 205, 177, 178, 207, 206, 178, 179, 208, 207, 179, 180, 209, 208, 180, 181, 210, 209, 181, 182, 211, 210, 182, 183, 212, 211, 183, 184, 213, 212, 184, 185, 214, 213, 185, 186, 215, 214, 186, 187, 216, 215, 187, 188, 217, 216, 188, 189, 218, 217, 189, 190, 219, 218, 190, 191, 220, 219, 191, 192, 221, 220, 192, 193, 222, 221, 193, 194, 223, 222, 194, 195, 224, 223, 195, 196, 225, 224, 196, 197, 226, 225, 197, 198, 227, 226, 198, 199, 228, 227, 199, 200, 229, 228, 200, 201, 230, 229, 201, 202, 231, 230, 203, 204, 233, 232, 204, 205, 234, 233, 205, 206, 235, 234, 206, 207, 236, 235, 207, 208, 237, 236, 208, 209, 238, 237, 209, 210, 239, 238, 210, 211, 240, 239, 211, 212, 241, 240, 212, 213, 242, 241, 213, 214, 243, 242, 214, 215, 244, 243, 215, 216, 245, 244, 216, 217, 246, 245, 217, 218, 247, 246, 218, 219, 248, 247, 219, 220, 249, 248, 220, 221, 250, 249, 221, 222, 251, 250, 222, 223, 252, 251, 223, 224, 253, 252, 224, 225, 254, 253, 225, 226, 255, 254, 226, 227, 256, 255, 227, 228, 257, 256, 228, 229, 258, 257, 229, 230, 259, 258, 230, 231, 260, 259, 232, 233, 262, 261, 233, 234, 263, 262, 234, 235, 264, 263, 235, 236, 265, 264, 236, 237, 266, 265, 237, 238, 267, 266, 238, 239, 268, 267, 239, 240, 269, 268, 240, 241, 270, 269, 241, 242, 271, 270, 242, 243, 272, 271, 243, 244, 273, 272, 244, 245, 274, 273, 245, 246, 275, 274, 246, 247, 276, 275, 247, 248, 277, 276, 248, 249, 278, 277, 249, 250, 279, 278, 250, 251, 280, 279, 251, 252, 281, 280, 252, 253, 282, 281, 253, 254, 283, 282, 254, 255, 284, 283, 255, 256, 285, 284, 256, 257, 286, 285, 257, 258, 287, 286, 258, 259, 288, 287, 259, 260, 289, 288, 261, 262, 291, 290, 262, 263, 292, 291, 263, 264, 293, 292, 264, 265, 294, 293, 265, 266, 295, 294, 266, 267, 296, 295, 267, 268, 297, 296, 268, 269, 298, 297, 269, 270, 299, 298, 270, 271, 300, 299, 271, 272, 301, 300, 272, 273, 302, 301, 273, 274, 303, 302, 274, 275, 304, 303, 275, 276, 305, 304, 276, 277, 306, 305, 277, 278, 307, 306, 278, 279, 308, 307, 279, 280, 309, 308, 280, 281, 310, 309, 281, 282, 311, 310, 282, 283, 312, 311, 283, 284, 313, 312, 284, 285, 314, 313, 285, 286, 315, 314, 286, 287, 316, 315, 287, 288, 317, 316, 288, 289, 318, 317, 290, 291, 320, 319, 291, 292, 321, 320, 292, 293, 322, 321, 293, 294, 323, 322, 294, 295, 324, 323, 295, 296, 325, 324, 296, 297, 326, 325, 297, 298, 327, 326, 298, 299, 328, 327, 299, 300, 329, 328, 300, 301, 330, 329, 301, 302, 331, 330, 302, 303, 332, 331, 303, 304, 333, 332, 304, 305, 334, 333, 305, 306, 335, 334, 306, 307, 336, 335, 307, 308, 337, 336, 308, 309, 338, 337, 309, 310, 339, 338, 310, 311, 340, 339, 311, 312, 341, 340, 312, 313, 342, 341, 313, 314, 343, 342, 314, 315, 344, 343, 315, 316, 345, 344, 316, 317, 346, 345, 317, 318, 347, 346, 319, 320, 349, 348, 320, 321, 350, 349, 321, 322, 351, 350, 322, 323, 352, 351, 323, 324, 353, 352, 324, 325, 354, 353, 325, 326, 355, 354, 326, 327, 356, 355, 327, 328, 357, 356, 328, 329, 358, 357, 329, 330, 359, 358, 330, 331, 360, 359, 331, 332, 361, 360, 332, 333, 362, 361, 333, 334, 363, 362, 334, 335, 364, 363, 335, 336, 365, 364, 336, 337, 366, 365, 337, 338, 367, 366, 338, 339, 368, 367, 339, 340, 369, 368, 340, 341, 370, 369, 341, 342, 371, 370, 342, 343, 372, 371, 343, 344, 373, 372, 344, 345, 374, 373, 345, 346, 375, 374, 346, 347, 376, 375, 348, 349, 378, 377, 349, 350, 379, 378, 350, 351, 380, 379, 351, 352, 381, 380, 352, 353, 382, 381, 353, 354, 383, 382, 354, 355, 384, 383, 355, 356, 385, 384, 356, 357, 386, 385, 357, 358, 387, 386, 358, 359, 388, 387, 359, 360, 389, 388, 360, 361, 390, 389, 361, 362, 391, 390, 362, 363, 392, 391, 363, 364, 393, 392, 364, 365, 394, 393, 365, 366, 395, 394, 366, 367, 396, 395, 367, 368, 397, 396, 368, 369, 398, 397, 369, 370, 399, 398, 370, 371, 400, 399, 371, 372, 401, 400, 372, 373, 402, 401, 373, 374, 403, 402, 374, 375, 404, 403, 375, 376, 405, 404, 377, 378, 407, 406, 378, 379, 408, 407, 379, 380, 409, 408, 380, 381, 410, 409, 381, 382, 411, 410, 382, 383, 412, 411, 383, 384, 413, 412, 384, 385, 414, 413, 385, 386, 415, 414, 386, 387, 416, 415, 387, 388, 417, 416, 388, 389, 418, 417, 389, 390, 419, 418, 390, 391, 420, 419, 391, 392, 421, 420, 392, 393, 422, 421, 393, 394, 423, 422, 394, 395, 424, 423, 395, 396, 425, 424, 396, 397, 426, 425, 397, 398, 427, 426, 398, 399, 428, 427, 399, 400, 429, 428, 400, 401, 430, 429, 401, 402, 431, 430, 402, 403, 432, 431, 403, 404, 433, 432, 404, 405, 434, 433, 406, 407, 436, 435, 407, 408, 437, 436, 408, 409, 438, 437, 409, 410, 439, 438, 410, 411, 440, 439, 411, 412, 441, 440, 412, 413, 442, 441, 413, 414, 443, 442, 414, 415, 444, 443, 415, 416, 445, 444, 416, 417, 446, 445, 417, 418, 447, 446, 418, 419, 448, 447, 419, 420, 449, 448, 420, 421, 450, 449, 421, 422, 451, 450, 422, 423, 452, 451, 423, 424, 453, 452, 424, 425, 454, 453, 425, 426, 455, 454, 426, 427, 456, 455, 427, 428, 457, 456, 428, 429, 458, 457, 429, 430, 459, 458, 430, 431, 460, 459, 431, 432, 461, 460, 432, 433, 462, 461, 433, 434, 463, 462, 435, 436, 465, 464, 436, 437, 466, 465, 437, 438, 467, 466, 438, 439, 468, 467, 439, 440, 469, 468, 440, 441, 470, 469, 441, 442, 471, 470, 442, 443, 472, 471, 443, 444, 473, 472, 444, 445, 474, 473, 445, 446, 475, 474, 446, 447, 476, 475, 447, 448, 477, 476, 448, 449, 478, 477, 449, 450, 479, 478, 450, 451, 480, 479, 451, 452, 481, 480, 452, 453, 482, 481, 453, 454, 483, 482, 454, 455, 484, 483, 455, 456, 485, 484, 456, 457, 486, 485, 457, 458, 487, 486, 458, 459, 488, 487, 459, 460, 489, 488, 460, 461, 490, 489, 461, 462, 491, 490, 462, 463, 492, 491, 464, 465, 494, 493, 465, 466, 495, 494, 466, 467, 496, 495, 467, 468, 497, 496, 468, 469, 498, 497, 469, 470, 499, 498, 470, 471, 500, 499, 471, 472, 501, 500, 472, 473, 502, 501, 473, 474, 503, 502, 474, 475, 504, 503, 475, 476, 505, 504, 476, 477, 506, 505, 477, 478, 507, 506, 478, 479, 508, 507, 479, 480, 509, 508, 480, 481, 510, 509, 481, 482, 511, 510, 482, 483, 512, 511, 483, 484, 513, 512, 484, 485, 514, 513, 485, 486, 515, 514, 486, 487, 516, 515, 487, 488, 517, 516, 488, 489, 518, 517, 489, 490, 519, 518, 490, 491, 520, 519, 491, 492, 521, 520]
+                rel material:binding = </World/V2VisualMaterials/MatteTissue>
+                point3f[] points = [(-0.07, -0.0455, 0.039), (-0.06475151, -0.043383665, 0.040819395), (-0.05951207, -0.04197748, 0.039897207), (-0.054290414, -0.04159685, 0.040160883), (-0.049094733, -0.042023033, 0.03966951), (-0.043932386, -0.042701237, 0.03714995), (-0.03880967, -0.043130774, 0.03746113), (-0.033731624, -0.043176614, 0.03852555), (-0.02870187, -0.043093253, 0.038274102), (-0.023722485, -0.04325697, 0.04022617), (-0.018793952, -0.043808095, 0.041236337), (-0.013915135, -0.044468075, 0.039385505), (-0.009083312, -0.044673238, 0.03911583), (-0.0042942734, -0.043943513, 0.038481332), (0.00045755543, -0.04223511, 0.03664719), (0.0051789307, -0.040029693, 0.03802605), (0.009877578, -0.038087834, 0.03960553), (0.0145619465, -0.037021447, 0.039374813), (0.019240936, -0.036962867, 0.040781934), (0.023923622, -0.037542585, 0.040701214), (0.02861896, -0.038178492, 0.03821858), (0.033335503, -0.03847069, 0.038072757), (0.03808113, -0.038430467, 0.037955076), (0.04286279, -0.03839377, 0.037098024), (0.0476863, -0.038693238, 0.039253097), (0.052556135, -0.039332666, 0.04067288), (0.057475295, -0.039906114, 0.03981467), (0.062445216, -0.03983171, 0.04039162), (0.06746572, -0.03874701, 0.03949523), (-0.06935964, -0.042264707, 0.04550111), (-0.06414509, -0.040253956, 0.04764745), (-0.05895887, -0.038911577, 0.04659466), (-0.05380803, -0.03853443, 0.046112895), (-0.048698504, -0.038916636, 0.046022184), (-0.043634918, -0.039536037, 0.043763667), (-0.03862042, -0.0399214, 0.04385899), (-0.033656616, -0.03994564, 0.045658607), (-0.028743485, -0.03984827, 0.045574646), (-0.023879401, -0.039983448, 0.046891633), (-0.01906118, -0.040483247, 0.04811132), (-0.014284172, -0.0410855, 0.046066705), (-0.009542425, -0.041259684, 0.045222934), (-0.0048288605, -0.04055398, 0.04521548), (-0.000135504, -0.038927164, 0.04367996), (0.0045462605, -0.036832567, 0.044808496), (0.009225418, -0.034986027, 0.05), (0.013911036, -0.03396346, 0.05), (0.018611977, -0.033889424, 0.05), (0.023336617, -0.03441613, 0.05), (0.028092578, -0.034995724, 0.05), (0.032886483, -0.035251826, 0.04422382), (0.037723754, -0.035195064, 0.044863366), (0.042608425, -0.035141617, 0.044176664), (0.047543034, -0.03540456, 0.04590804), (0.052528523, -0.035987467, 0.04766718), (0.057564218, -0.036508277, 0.046424367), (0.06264784, -0.03641934, 0.04626018), (0.06777561, -0.03537954, 0.04577522), (-0.06882632, -0.039029412, 0.050997954), (-0.06368755, -0.037124243, 0.05322899), (-0.05859165, -0.03584568, 0.05224845), (-0.05354281, -0.03547201, 0.051026307), (-0.04854373, -0.03581024, 0.051220886), (-0.0435955, -0.03637084, 0.049494796), (-0.038697615, -0.036712028, 0.049341515), (-0.03384797, -0.036714662, 0.051660467), (-0.02904291, -0.03660329, 0.051897317), (-0.024277378, -0.036709927, 0.052473113), (-0.019545048, -0.037158404, 0.053722184), (-0.0148385465, -0.03770292, 0.051746666), (-0.010149674, -0.037846133, 0.050335705), (-0.00546967, -0.037164446, 0.05084669), (-0.00078949553, -0.035619218, 0.049845852), (0.003899886, -0.033635445, 0.050616268), (0.008607217, -0.031884223, 0.053092685), (0.01334067, -0.030905478, 0.052724257), (0.018107586, -0.030815976, 0.05248441), (0.022914242, -0.031289678, 0.052756015), (0.02776565, -0.031812955, 0.05032129), (0.0326654, -0.032032963, 0.05), (0.03761555, -0.031959657, 0.05068864), (0.04261654, -0.03188946, 0.05036405), (0.047667205, -0.03211588, 0.05151324), (0.052764807, -0.032642268, 0.05342305), (0.057905097, -0.033110436, 0.052018546), (0.06308248, -0.03300697, 0.051053684), (0.068290174, -0.032012068, 0.050919984), (-0.06848921, -0.035794117, 0.054861806), (-0.06345537, -0.033994533, 0.056904558), (-0.058471803, -0.032779776, 0.056160074), (-0.053539105, -0.03240959, 0.05430782), (-0.048656274, -0.032703843, 0.054628275), (-0.04382072, -0.03320564, 0.053643517), (-0.03902835, -0.033502653, 0.05328697), (-0.0342737, -0.033483684, 0.055850156), (-0.029550096, -0.03335831, 0.056512248), (-0.024849886, -0.03343641, 0.056345783), (-0.020164676, -0.033833556, 0.057409562), (-0.015485585, -0.034320347, 0.055732884), (-0.010803545, -0.034432583, 0.05385676), (-0.00610958, -0.033774912, 0.054713763), (-0.0013950927, -0.03231127, 0.05442678), (0.0033478613, -0.030438319, 0.05481442), (0.008126321, -0.028782418, 0.057348896), (0.012946197, -0.027847493, 0.05714577), (0.01781208, -0.027742531, 0.056063924), (0.022727102, -0.028163223, 0.05630171), (0.027692828, -0.028630186, 0.05430338), (0.03270921, -0.028814098, 0.053069193), (0.0377746, -0.028724251, 0.054752067), (0.042885773, -0.028637307, 0.054940015), (0.04803806, -0.028827203, 0.055442248), (0.053225484, -0.029297069, 0.057261925), (0.05844095, -0.029712599, 0.055908367), (0.06367646, -0.0295946, 0.05418842), (0.06892341, -0.028644597, 0.05428079), (-0.06840465, -0.032558825, 0.055864006), (-0.06348739, -0.03086482, 0.057455104), (-0.05861936, -0.029713873, 0.057044264), (-0.05379752, -0.029347168, 0.054764334), (-0.04901733, -0.029597446, 0.055041064), (-0.04427293, -0.030040441, 0.054913748), (-0.039557334, -0.03029328, 0.054468878), (-0.034862634, -0.030252706, 0.056981917), (-0.030180251, -0.030113326, 0.05809954), (-0.025501223, -0.03016289, 0.057289854), (-0.020816475, -0.030508712, 0.057955425), (-0.016117122, -0.030937772, 0.056741424), (-0.011394733, -0.03101903, 0.054587673), (-0.006641617, -0.030385377, 0.0555881), (-0.0018510588, -0.02900332, 0.056106687), (0.0029824674, -0.027241195, 0.056168407), (0.00786312, -0.025680613, 0.058465015), (0.012793559, -0.02478951, 0.058518603), (0.01777486, -0.024669085, 0.05672657), (0.022806482, -0.025036767, 0.05676057), (0.027886286, -0.025447417, 0.055393264), (0.033010595, -0.025595235, 0.0539569), (0.03817432, -0.025488846, 0.055807613), (0.043371122, -0.025385153, 0.05658656), (0.0485936, -0.025538526, 0.05647441), (0.053833548, -0.02595187, 0.05794673), (0.0590822, -0.02631476, 0.056811947), (0.0643305, -0.02618223, 0.05448616), (0.06956943, -0.025277127, 0.054643247), (-0.06858678, -0.02932353, 0.056760687), (-0.06377823, -0.027735109, 0.057686433), (-0.059009664, -0.02664797, 0.057626117), (-0.054274864, -0.026284749, 0.0551855), (-0.049566537, -0.02649105, 0.055273756), (-0.044876534, -0.026875243, 0.05601074), (-0.04019614, -0.027083907, 0.055640098), (-0.035516325, -0.027021728, 0.0578314), (-0.030828036, -0.026868345, 0.059348103), (-0.026122503, -0.02688937, 0.058074042), (-0.02139149, -0.027183866, 0.05816795), (-0.016627584, -0.027555196, 0.057493713), (-0.0118244095, -0.027605478, 0.05531106), (-0.006976842, -0.026995841, 0.056259353), (-0.0020811711, -0.025695372, 0.057570014), (0.002864786, -0.024044069, 0.05742796), (0.007861612, -0.022578808, 0.059216205), (0.012908272, -0.021731526, 0.0595435), (0.018002147, -0.021595638, 0.057260938), (0.023139115, -0.021910314, 0.0569421), (0.028313683, -0.02226465, 0.056306053), (0.033519167, -0.02237637, 0.05486287), (0.03874789, -0.022253439, 0.05662942), (0.04399145, -0.022132998, 0.057986416), (0.049240958, -0.022249848, 0.057377636), (0.054487348, -0.02260667, 0.05826908), (0.059721645, -0.022916922, 0.05745092), (0.06493527, -0.02276986, 0.054754555), (0.070120275, -0.021909654, 0.0548135), (-0.06900516, -0.026088236, 0.05755821), (-0.06427928, -0.024605397, 0.057687838), (-0.059577454, -0.023582067, 0.057914656), (-0.054891337, -0.02322233, 0.055606958), (-0.050212085, -0.023384653, 0.055416882), (-0.045530632, -0.023710044, 0.056915786), (-0.04083798, -0.023874534, 0.056797843), (-0.036125492, -0.02379075, 0.058456134), (-0.031385165, -0.023623364, 0.060231246), (-0.026609868, -0.023615852, 0.05871944), (-0.021793596, -0.02385902, 0.0581403), (-0.01693164, -0.024172619, 0.05799038), (-0.012020746, -0.024191925, 0.056053415), (-0.007059216, -0.023606308, 0.056795355), (-0.0020469623, -0.022387424, 0.058777656), (0.0030144898, -0.020846944, 0.05859152), (0.00812205, -0.019477002, 0.059665225), (0.013271161, -0.018673541, 0.060204428), (0.018455947, -0.018522192, 0.057706337), (0.023669392, -0.018783858, 0.056939166), (0.028903574, -0.019081881, 0.057030283), (0.03414991, -0.019157507, 0.055806328), (0.03939943, -0.019018034, 0.0572732), (0.04464306, -0.018880844, 0.05909925), (0.049871918, -0.01896117, 0.05817126), (0.05507759, -0.019261472, 0.058309957), (0.0602524, -0.019519083, 0.057824608), (0.06538965, -0.019357491, 0.055047646), (0.07048384, -0.018542184, 0.05487842), (-0.069589846, -0.02285294, 0.058199402), (-0.06490678, -0.021475686, 0.057506118), (-0.060227823, -0.020516165, 0.057891555), (-0.05554389, -0.02015991, 0.05599471), (-0.050846063, -0.020278255, 0.05551094), (-0.046125874, -0.020544846, 0.057576563), (-0.04137556, -0.020665161, 0.05786987), (-0.036588307, -0.020559775, 0.058871344), (-0.0317585, -0.020378383, 0.06069761), (-0.026881848, -0.020342333, 0.059184104), (-0.021955572, -0.020534173, 0.057924535), (-0.016978461, -0.020790044, 0.05820078), (-0.011950922, -0.020778375, 0.056769162), (-0.0068749683, -0.020216774, 0.057217516), (-0.0017541505, -0.019079477, 0.059658792), (0.0034065533, -0.01764982, 0.05959159), (0.008600896, -0.016375195, 0.059838172), (0.013821562, -0.015615556, 0.060459267), (0.019060396, -0.015448746, 0.05803572), (0.024308668, -0.015657404, 0.056802165), (0.029557345, -0.015899112, 0.057518516), (0.034797385, -0.015938642, 0.05673324), (0.040020015, -0.015782628, 0.0577527), (0.045217022, -0.015628688, 0.059854064), (0.050381, -0.015672492, 0.05880969), (0.055505604, -0.015916273, 0.058114942), (0.060585734, -0.016121244, 0.057900373), (0.0656177, -0.015945122, 0.055347405), (0.070599355, -0.015174712, 0.054880682), (-0.0702431, -0.019617647, 0.05862319), (-0.06555584, -0.018345974, 0.057189494), (-0.060852047, -0.017450264, 0.05756695), (-0.056123428, -0.01709749, 0.05630323), (-0.05136249, -0.017171858, 0.05559059), (-0.046562757, -0.017379645, 0.057964977), (-0.04171901, -0.017455788, 0.058774456), (-0.0368274, -0.017328797, 0.059095446), (-0.031885628, -0.017133402, 0.060729116), (-0.026892975, -0.017068814, 0.059421163), (-0.021850342, -0.017209327, 0.057575025), (-0.016760219, -0.017407468, 0.058119986), (-0.01162661, -0.017364822, 0.05739875), (-0.0064548994, -0.016827239, 0.0575459), (-0.0012516849, -0.01577153, 0.060170304), (0.0039754356, -0.014452695, 0.060353834), (0.009218103, -0.013273391, 0.059769344), (0.014467465, -0.012557573, 0.060297865), (0.019714452, -0.0123753, 0.05821231), (0.024950078, -0.012530949, 0.05658261), (0.03016571, -0.012716344, 0.05774591), (0.035353355, -0.012719777, 0.057574287), (0.04050591, -0.012547223, 0.058085248), (0.045617387, -0.012376534, 0.06020924), (0.050683107, -0.012383815, 0.05923969), (0.05569984, -0.012571074, 0.057738114), (0.06066592, -0.012723406, 0.057671793), (0.06558129, -0.012532753, 0.055619355), (0.07044751, -0.011807241, 0.0548629), (-0.07085571, -0.016382353, 0.05877319), (-0.06611795, -0.015216263, 0.05677953), (-0.06134578, -0.014384361, 0.05697838), (-0.056533076, -0.014035071, 0.056483056), (-0.05167503, -0.014065461, 0.055677164), (-0.046768248, -0.014214448, 0.05807845), (-0.041810915, -0.014246414, 0.05942987), (-0.036802802, -0.014097819, 0.05914332), (-0.031745307, -0.013888421, 0.060341906), (-0.026641391, -0.013795295, 0.059386194), (-0.021495495, -0.013884482, 0.057139616), (-0.016313398, -0.014024892, 0.057769254), (-0.011102024, -0.013951271, 0.05787656), (-0.005869232, -0.013437704, 0.057792187), (-0.00062356156, -0.012463582, 0.06029954), (0.0046260385, -0.01125557, 0.060805667), (0.009870495, -0.010171586, 0.05949329), (0.015100895, -0.009499588, 0.059743233), (0.02030878, -0.009301854, 0.058196045), (0.025486397, -0.009404494, 0.05632415), (0.030626966, -0.009533576, 0.05771245), (0.03572488, -0.009500913, 0.05825292), (0.040775888, -0.009311817, 0.0582847), (0.04577723, -0.00912438, 0.060156), (0.050727732, -0.009095137, 0.059407435), (0.055627827, -0.009225875, 0.057232894), (0.060479563, -0.009325567, 0.057160433), (0.06528652, -0.009120383, 0.055818446), (0.07005369, -0.00843977, 0.054859094), (-0.07132527, -0.013147059, 0.058606807), (-0.066499144, -0.012086552, 0.056305308), (-0.06162648, -0.011318459, 0.05618597), (-0.056704357, -0.010972652, 0.056489486), (-0.051731437, -0.010959065, 0.055773757), (-0.046708, -0.011049248, 0.057937473), (-0.04163592, -0.011037041, 0.059764788), (-0.036518626, -0.010866841, 0.059021547), (-0.031360988, -0.010643439, 0.059583098), (-0.026169151, -0.010521776, 0.05904555), (-0.020950355, -0.010559636, 0.056652885), (-0.015712691, -0.010642316, 0.05719267), (-0.010464858, -0.010537719, 0.058140386), (-0.00521587, -0.01004817, 0.057954717), (0.000025217272, -0.009155634, 0.060063098), (0.0052496013, -0.008058445, 0.06088605), (0.01044901, -0.00706978, 0.05903845), (0.015615965, -0.006441604, 0.058848552), (0.020744022, -0.0062284083, 0.05795147), (0.025827972, -0.00627804, 0.056055553), (0.030864008, -0.0063508074, 0.057441484), (0.03584985, -0.006282049, 0.058695238), (0.040784813, -0.0060764113, 0.05835586), (0.045669828, -0.005872225, 0.059717625), (0.050507415, -0.005806459, 0.059267085), (0.055301607, -0.0058806767, 0.056644175), (0.060057808, -0.005927728, 0.056413643), (0.06478264, -0.005708014, 0.055897053), (0.06948372, -0.0050722985, 0.054887757), (-0.07157329, -0.009911764, 0.058103334), (-0.0666357, -0.00895684, 0.055780735), (-0.06164722, -0.008252556, 0.0552645), (-0.056608632, -0.007910232, 0.056290857), (-0.05152229, -0.007852667, 0.055863734), (-0.046392076, -0.00788405, 0.057580043), (-0.04122327, -0.007827668, 0.059728105), (-0.036022373, -0.0076358644, 0.058726523), (-0.030796915, -0.0073984587, 0.058523875), (-0.025555197, -0.007248257, 0.05838417), (-0.020306047, -0.00723479, 0.05613244), (-0.01505852, -0.0072597405, 0.0564506), (-0.009821626, -0.0071241674, 0.05814083), (-0.0046040355, -0.0066586356, 0.05801658), (0.00058619655, -0.0058476864, 0.05950192), (0.0057418845, -0.0048613204, 0.060554884), (0.01085694, -0.003967975, 0.058423366), (0.01592657, -0.0033836197, 0.057690497), (0.020947423, -0.003154962, 0.057455774), (0.0259177, -0.003151585, 0.055786684), (0.03083721, -0.003168039, 0.05697485), (0.035707377, -0.0030631851, 0.05884016), (0.040531196, -0.0028410056, 0.05829159), (0.045313135, -0.0026200705, 0.058944806), (0.050058987, -0.0025177812, 0.058789402), (0.054775707, -0.002535478, 0.056003004), (0.059471164, -0.0025298893, 0.055498768), (0.06415391, -0.0022956447, 0.055813737), (0.06883289, -0.0017048273, 0.05494777), (-0.071558304, -0.0066764704, 0.057269603), (-0.066504784, -0.005827129, 0.055205334), (-0.061404545, -0.005186654, 0.054293532), (-0.05626191, -0.0048478125, 0.055874992), (-0.051082544, -0.0047462704, 0.055912975), (-0.045873296, -0.004718851, 0.057053905), (-0.040641952, -0.0046182945, 0.05929663), (-0.035397008, -0.004404887, 0.058245752), (-0.030147387, -0.0041534775, 0.05725003), (-0.024902167, -0.003974738, 0.057411414), (-0.01967028, -0.003909944, 0.05557886), (-0.014460239, -0.0038771648, 0.055610925), (-0.009279856, -0.0037106157, 0.05784921), (-0.0041360073, -0.003269101, 0.057947222), (0.0009655985, -0.0025397388, 0.05867373), (0.0060205935, -0.0016641954, 0.05980052), (0.011026094, -0.00086616946, 0.057656094), (0.015980788, -0.00032563554, 0.056359738), (0.02088498, -0.00008151599, 0.056705493), (0.025740582, -0.00002513047, 0.055508144), (0.030551052, 0.000014729473, 0.056365434), (0.035321277, 0.00015567911, 0.05864833), (0.040057436, 0.0003944001, 0.058073144), (0.04476678, 0.00063208415, 0.05790781), (0.049457416, 0.00077089656, 0.05796902), (0.054138046, 0.00080972066, 0.055324554), (0.058817696, 0.00086794933, 0.05449453), (0.06350541, 0.0011167247, 0.055541232), (0.06821, 0.001662644, 0.055017933), (-0.07128283, -0.0034411764, 0.05614217), (-0.06612829, -0.0026974173, 0.054568205), (-0.060939014, -0.002120752, 0.053347237), (-0.05572214, -0.0017853928, 0.055252664), (-0.05048571, -0.0016398735, 0.05587556), (-0.045238376, -0.0015536522, 0.056408107), (-0.03998914, -0.0014089216, 0.058479406), (-0.034747064, -0.0011739095, 0.057562143), (-0.029520983, -0.00090849615, 0.055851426), (-0.024319222, -0.00070121896, 0.056163844), (-0.019149335, -0.00058509794, 0.054979082), (-0.014017861, -0.000494589, 0.0547395), (-0.008930115, -0.00029706405, 0.057262633), (-0.0038900247, 0.00012043355, 0.05770737), (0.0010999992, 0.000768209, 0.057644043), (0.006039138, 0.0015329294, 0.0586441), (0.010928192, 0.0022356359, 0.05673678), (0.015769552, 0.0027323486, 0.05495021), (0.02056713, 0.00299193, 0.055720534), (0.025326228, 0.0031013242, 0.055194605), (0.030053368, 0.003197498, 0.055668507), (0.034756094, 0.0033745433, 0.058108307), (0.039442725, 0.0036298058, 0.057673752), (0.044122092, 0.0038842387, 0.056686863), (0.048803255, 0.0040595746, 0.0568289), (0.05349522, 0.004154919, 0.054609615), (0.058206644, 0.004265788, 0.053480938), (0.06294557, 0.004529094, 0.0550723), (0.06771917, 0.005030115, 0.055060167), (-0.0707929, -0.00020588236, 0.054785512), (-0.065569155, 0.00043229415, 0.053854316), (-0.06032845, 0.0009451503, 0.05248534), (-0.05507957, 0.0012770268, 0.054457508), (-0.049831565, 0.0014665234, 0.055701885), (-0.04459346, 0.0016115465, 0.055685315), (-0.039373968, 0.0018004517, 0.057317957), (-0.034181196, 0.0020570678, 0.05666051), (-0.029022418, 0.002336485, 0.05441198), (-0.023903815, 0.0025723001, 0.054704215), (-0.018830298, 0.002739748, 0.054312557), (-0.013805339, 0.0028879868, 0.053891383), (-0.008830868, 0.0031164878, 0.056405418), (-0.0039072083, 0.003509968, 0.057256475), (0.00096693105, 0.0040761568, 0.05647735), (0.0057944176, 0.004730054, 0.0571399), (0.010579602, 0.0053374413, 0.055662796), (0.015328179, 0.005790333, 0.053548586), (0.02004701, 0.006065376, 0.054544847), (0.024743903, 0.0062277787, 0.054811157), (0.029427359, 0.006380266, 0.05493325), (0.03410631, 0.0065934076, 0.05723916), (0.03878983, 0.0068652113, 0.057064887), (0.04348685, 0.0071363933, 0.05536222), (0.048205867, 0.007348252, 0.055421222), (0.052954685, 0.007500118, 0.053849116), (0.057740156, 0.0076636267, 0.05252929), (0.062567964, 0.007941463, 0.054422412), (0.067442454, 0.008397587, 0.055025995), (-0.07017042, 0.0030294117, 0.053286344), (-0.06492084, 0.0035620057, 0.053051915), (-0.05967492, 0.0040110527, 0.051746678), (-0.054441605, 0.0043394463, 0.05354229), (-0.049229458, 0.0045729205, 0.055348027), (-0.044046357, 0.004776745, 0.05491614), (-0.03889927, 0.005009825, 0.05588244), (-0.033794, 0.0052880454, 0.055535), (-0.028735036, 0.005581466, 0.05300159), (-0.023725389, 0.005845819, 0.053116705), (-0.0187665, 0.006064594, 0.05355897), (-0.013858199, 0.0062705628, 0.053104203), (-0.008998705, 0.0065300395, 0.05532669), (-0.0041846856, 0.0068995026, 0.056561522), (0.0005886389, 0.0073841047, 0.055229805), (0.005327341, 0.007927179, 0.055371482), (0.010038596, 0.008439247, 0.05443539), (0.01473045, 0.008848317, 0.052225612), (0.019411568, 0.009138823, 0.053243335), (0.024090953, 0.009354234, 0.054321643), (0.02877767, 0.009563034, 0.05419596), (0.033480544, 0.009812271, 0.056088947), (0.03820789, 0.010100617, 0.056224115), (0.04296724, 0.010388548, 0.054005463), (0.047765117, 0.01063693, 0.053824227), (0.052606806, 0.010845317, 0.05303077), (0.057496216, 0.011061465, 0.05169374), (0.06243572, 0.011353833, 0.05362884), (0.06742611, 0.011765057, 0.054865155), (-0.06951945, 0.0062647057, 0.05174477), (-0.06429173, 0.006691717, 0.052159533), (-0.05908767, 0.007076955, 0.051146258), (-0.053914897, 0.007401866, 0.052572183), (-0.048780043, 0.007679317, 0.054784663), (-0.043688525, 0.0079419445, 0.0541165), (-0.0386444, 0.008219198, 0.054264147), (-0.033650197, 0.008519023, 0.054196037), (-0.028706877, 0.008826448, 0.051671166), (-0.023813767, 0.009119338, 0.05149887), (-0.018968606, 0.00938944, 0.05270609), (-0.014167605, 0.009653139, 0.0523948), (-0.009405571, 0.009943591, 0.054094467), (-0.004676071, 0.010289037, 0.05560562), (0.0000283611, 0.010692053, 0.053944625), (0.00471599, 0.011124304, 0.05344409), (0.009395613, 0.011541052, 0.053066418), (0.014076285, 0.011906302, 0.05103045), (0.018767025, 0.012212268, 0.051895466), (0.023476532, 0.012480688, 0.053697463), (0.02821291, 0.012745803, 0.05347605), (0.032983407, 0.013031136, 0.054729395), (0.037794184, 0.013336023, 0.05514311), (0.042650126, 0.013640703, 0.05267327), (0.047554675, 0.013925608, 0.052135378), (0.052509736, 0.0141905155, 0.052146453), (0.0575156, 0.0144593045, 0.051005803), (0.062570944, 0.014766202, 0.052746166), (0.06767287, 0.015132529, 0.05453506), (-0.06894882, 0.0095, 0.050263528), (-0.06378699, 0.009821429, 0.051191308), (-0.058664877, 0.010142857, 0.050676204), (-0.053587496, 0.0104642855, 0.05161608), (-0.048558444, 0.010785715, 0.05400413), (-0.04357978, 0.011107143, 0.05328835), (-0.03865196, 0.011428571, 0.052565563), (-0.033773832, 0.01175, 0.052675437), (-0.02894265, 0.012071429, 0.05045126), (-0.02415418, 0.012392857, 0.05), (-0.019402832, 0.012714285, 0.051756274), (-0.014681835, 0.013035715, 0.051759515), (-0.009983449, 0.013357143, 0.052787293), (-0.005299221, 0.013678571, 0.05439494), (-0.0006202418, 0.014, 0.05265072), (0.0040625613, 0.014321429, 0.05147434), (0.008758141, 0.014642857, 0.051583797), (0.013475042, 0.014964285, 0.05), (0.018221132, 0.0152857145, 0.050586443), (0.023003351, 0.015607143, 0.052925333), (0.02782749, 0.015928572, 0.052775487), (0.032698, 0.01625, 0.053247593), (0.037617877, 0.016571429, 0.05383434), (0.04258852, 0.016892858, 0.051404532), (0.04760973, 0.017214285, 0.05046169), (0.052679703, 0.017535714, 0.051198944), (0.057795066, 0.017857144, 0.050472513), (0.06295103, 0.018178571, 0.051839076), (0.06814148, 0.0185, 0.054009397)]
+                uniform token subdivisionScheme = "none"
+            }
+
+            def BasisCurves "V2TissueFoldEdge" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                int[] curveVertexCounts = [29]
+                rel material:binding = </World/V2VisualMaterials/TissueFoldEdge>
+                point3f[] points = [(-0.07, -0.0455, 0.0384), (-0.06475151, -0.043383665, 0.040219393), (-0.05951207, -0.04197748, 0.03929721), (-0.054290414, -0.04159685, 0.039560884), (-0.049094733, -0.042023033, 0.039069507), (-0.043932386, -0.042701237, 0.036549952), (-0.03880967, -0.043130774, 0.036861133), (-0.033731624, -0.043176614, 0.037925553), (-0.02870187, -0.043093253, 0.037674103), (-0.023722485, -0.04325697, 0.039626166), (-0.018793952, -0.043808095, 0.04063634), (-0.013915135, -0.044468075, 0.038785502), (-0.009083312, -0.044673238, 0.038515832), (-0.0042942734, -0.043943513, 0.037881333), (0.00045755543, -0.04223511, 0.03604719), (0.0051789307, -0.040029693, 0.03742605), (0.009877578, -0.038087834, 0.03900553), (0.0145619465, -0.037021447, 0.03877481), (0.019240936, -0.036962867, 0.040181935), (0.023923622, -0.037542585, 0.040101215), (0.02861896, -0.038178492, 0.037618577), (0.033335503, -0.03847069, 0.03747276), (0.03808113, -0.038430467, 0.037355077), (0.04286279, -0.03839377, 0.036498025), (0.0476863, -0.038693238, 0.038653094), (0.052556135, -0.039332666, 0.04007288), (0.057475295, -0.039906114, 0.03921467), (0.062445216, -0.03983171, 0.03979162), (0.06746572, -0.03874701, 0.038895227)]
+                uniform token type = "linear"
+                float[] widths = [0.0006] (
+                    interpolation = "constant"
+                )
+            }
+        }
+    }
+
+    def Camera "HandTissueDetail"
+    {
+        float2 clippingRange = (0.02, 30)
+        float focalLength = 27.5
+        matrix4d xformOp:transform = ( (0.8305953536020955, 0.5568764302559503, 0, 0), (-0.25840689279756185, 0.38542045027432953, 0.8858199333188675, -0), (0.49329224231617486, -0.7357579207427691, 0.46402914319572375, 0), (1.2999999999999998, -0.83, 1.49, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}

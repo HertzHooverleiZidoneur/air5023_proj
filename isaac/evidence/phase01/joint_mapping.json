@@ -1,0 +1,1070 @@
+{
+  "schema_version": 1,
+  "status": "derived_from_pinned_urdf_and_vendor_protocol",
+  "dynamics_verified": false,
+  "hardware_calibrated": false,
+  "model_sources": {
+    "g1_body": {
+      "path": "unitreerobotics/unitree_ros/robots/g1_description/g1_29dof_mode_15.urdf",
+      "sha256": "3ffcc81f499a4600f2da99b83bbb58473feb7341e4b6ca2cb40eb1ba781faec3",
+      "commit": "157ff950351e5f535e03c5d85a16b7d594b3dbcc"
+    },
+    "g1_revo2": {
+      "path": "unitreerobotics/unitree_ros/robots/g1_with_brainco_hand/g1_29dof_mode_15_brainco_hand.urdf",
+      "sha256": "6ae8280de78808fe6105524785d5e904763caa1c012747cd072844e4b856e879",
+      "commit": "157ff950351e5f535e03c5d85a16b7d594b3dbcc"
+    },
+    "revo2_left": {
+      "path": "BrainCoTech/brainco-description/revo2_system/urdf/revo2_left.urdf",
+      "sha256": "35b4d93daeb84c5732ecec0cc5c64fffb554ffc2ae04bde2e962cf36d4e5d2a8",
+      "commit": "da568324b86b74538dd1e08479103faa90dd9647"
+    },
+    "revo2_right": {
+      "path": "BrainCoTech/brainco-description/revo2_system/urdf/revo2_right.urdf",
+      "sha256": "3c4d1a5fe7b4a791f992cdc6fb55e61a50f6da7f2a1122ace356b977cec229df",
+      "commit": "da568324b86b74538dd1e08479103faa90dd9647"
+    }
+  },
+  "hand_protocol_source": "https://www.brainco-hz.com/docs/revolimb-hand/en/revo2/modbus_foundation.html#finger-maximum-minimum-value-settings-938-944",
+  "hand_protocol_edition": "basic",
+  "body": {
+    "order": "g1_body_urdf",
+    "joint_names": [
+      "left_hip_pitch_joint",
+      "left_hip_roll_joint",
+      "left_hip_yaw_joint",
+      "left_knee_joint",
+      "left_ankle_pitch_joint",
+      "left_ankle_roll_joint",
+      "right_hip_pitch_joint",
+      "right_hip_roll_joint",
+      "right_hip_yaw_joint",
+      "right_knee_joint",
+      "right_ankle_pitch_joint",
+      "right_ankle_roll_joint",
+      "waist_yaw_joint",
+      "waist_roll_joint",
+      "waist_pitch_joint",
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "left_wrist_roll_joint",
+      "left_wrist_pitch_joint",
+      "left_wrist_yaw_joint",
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint",
+      "right_wrist_roll_joint",
+      "right_wrist_pitch_joint",
+      "right_wrist_yaw_joint"
+    ],
+    "combined_urdf_limits": {
+      "left_hip_pitch_joint": {
+        "lower": -2.5307,
+        "upper": 2.8798,
+        "effort": 139.0,
+        "velocity": 20.0
+      },
+      "left_hip_roll_joint": {
+        "lower": -0.5236,
+        "upper": 2.9671,
+        "effort": 139.0,
+        "velocity": 20.0
+      },
+      "left_hip_yaw_joint": {
+        "lower": -2.7576,
+        "upper": 2.7576,
+        "effort": 88.0,
+        "velocity": 32.0
+      },
+      "left_knee_joint": {
+        "lower": -0.087267,
+        "upper": 2.8798,
+        "effort": 139.0,
+        "velocity": 20.0
+      },
+      "left_ankle_pitch_joint": {
+        "lower": -0.87267,
+        "upper": 0.5236,
+        "effort": 35.0,
+        "velocity": 30.0
+      },
+      "left_ankle_roll_joint": {
+        "lower": -0.2618,
+        "upper": 0.2618,
+        "effort": 35.0,
+        "velocity": 30.0
+      },
+      "right_hip_pitch_joint": {
+        "lower": -2.5307,
+        "upper": 2.8798,
+        "effort": 139.0,
+        "velocity": 20.0
+      },
+      "right_hip_roll_joint": {
+        "lower": -2.9671,
+        "upper": 0.5236,
+        "effort": 139.0,
+        "velocity": 20.0
+      },
+      "right_hip_yaw_joint": {
+        "lower": -2.7576,
+        "upper": 2.7576,
+        "effort": 88.0,
+        "velocity": 32.0
+      },
+      "right_knee_joint": {
+        "lower": -0.087267,
+        "upper": 2.8798,
+        "effort": 139.0,
+        "velocity": 20.0
+      },
+      "right_ankle_pitch_joint": {
+        "lower": -0.87267,
+        "upper": 0.5236,
+        "effort": 35.0,
+        "velocity": 30.0
+      },
+      "right_ankle_roll_joint": {
+        "lower": -0.2618,
+        "upper": 0.2618,
+        "effort": 35.0,
+        "velocity": 30.0
+      },
+      "waist_yaw_joint": {
+        "lower": -2.618,
+        "upper": 2.618,
+        "effort": 88.0,
+        "velocity": 32.0
+      },
+      "waist_roll_joint": {
+        "lower": -0.52,
+        "upper": 0.52,
+        "effort": 35.0,
+        "velocity": 30.0
+      },
+      "waist_pitch_joint": {
+        "lower": -0.52,
+        "upper": 0.52,
+        "effort": 35.0,
+        "velocity": 30.0
+      },
+      "left_shoulder_pitch_joint": {
+        "lower": -3.0892,
+        "upper": 2.6704,
+        "effort": 25.0,
+        "velocity": 37.0
+      },
+      "left_shoulder_roll_joint": {
+        "lower": -1.5882,
+        "upper": 2.2515,
+        "effort": 25.0,
+        "velocity": 37.0
+      },
+      "left_shoulder_yaw_joint": {
+        "lower": -2.618,
+        "upper": 2.618,
+        "effort": 25.0,
+        "velocity": 37.0
+      },
+      "left_elbow_joint": {
+        "lower": -1.0472,
+        "upper": 2.0944,
+        "effort": 25.0,
+        "velocity": 37.0
+      },
+      "left_wrist_roll_joint": {
+        "effort": 25.0,
+        "velocity": 37.0,
+        "lower": -1.972222054,
+        "upper": 1.972222054
+      },
+      "left_wrist_pitch_joint": {
+        "effort": 5.0,
+        "velocity": 22.0,
+        "lower": -1.614429558,
+        "upper": 1.614429558
+      },
+      "left_wrist_yaw_joint": {
+        "effort": 5.0,
+        "velocity": 22.0,
+        "lower": -1.614429558,
+        "upper": 1.614429558
+      },
+      "right_shoulder_pitch_joint": {
+        "lower": -3.0892,
+        "upper": 2.6704,
+        "effort": 25.0,
+        "velocity": 37.0
+      },
+      "right_shoulder_roll_joint": {
+        "lower": -2.2515,
+        "upper": 1.5882,
+        "effort": 25.0,
+        "velocity": 37.0
+      },
+      "right_shoulder_yaw_joint": {
+        "lower": -2.618,
+        "upper": 2.618,
+        "effort": 25.0,
+        "velocity": 37.0
+      },
+      "right_elbow_joint": {
+        "lower": -1.0472,
+        "upper": 2.0944,
+        "effort": 25.0,
+        "velocity": 37.0
+      },
+      "right_wrist_roll_joint": {
+        "effort": 25.0,
+        "velocity": 37.0,
+        "lower": -1.972222054,
+        "upper": 1.972222054
+      },
+      "right_wrist_pitch_joint": {
+        "effort": 5.0,
+        "velocity": 22.0,
+        "lower": -1.614429558,
+        "upper": 1.614429558
+      },
+      "right_wrist_yaw_joint": {
+        "effort": 5.0,
+        "velocity": 22.0,
+        "lower": -1.614429558,
+        "upper": 1.614429558
+      }
+    }
+  },
+  "combined_hands": {
+    "left": {
+      "channels": [
+        {
+          "modbus_index": 0,
+          "name": "thumb_flex",
+          "joint": "left_thumb_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            59
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.0472,
+            "effort": 1.1,
+            "velocity": 2.5303
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.0472
+          ],
+          "model_speed_limit_rad_s": 2.5303,
+          "mimic": [
+            {
+              "joint": "left_thumb_distal_joint",
+              "multiplier": 1.0,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.0472
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 1,
+          "name": "thumb_aux",
+          "joint": "left_thumb_metacarpal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            90
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.5184,
+            "effort": 0.5,
+            "velocity": 2.6175
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.5184
+          ],
+          "model_speed_limit_rad_s": 2.6175,
+          "mimic": []
+        },
+        {
+          "modbus_index": 2,
+          "name": "index",
+          "joint": "left_index_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.4661,
+            "effort": 2.0,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.4658008658008659
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "left_index_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.693
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 3,
+          "name": "middle",
+          "joint": "left_middle_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.4661,
+            "effort": 2.0,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.4658008658008659
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "left_middle_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.693
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 4,
+          "name": "ring",
+          "joint": "left_ring_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.4661,
+            "effort": 2.0,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.4658008658008659
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "left_ring_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.693
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 5,
+          "name": "pinky",
+          "joint": "left_pinky_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.4661,
+            "effort": 2.0,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.4658008658008659
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "left_pinky_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.693
+              ]
+            }
+          ]
+        }
+      ],
+      "locked_joint_positions_rad": {
+        "left_thumb_tip_joint": 0.0,
+        "left_index_tip_joint": 1.0,
+        "left_middle_tip_joint": 1.0,
+        "left_ring_tip_joint": 1.0,
+        "left_pinky_tip_joint": 1.0
+      }
+    },
+    "right": {
+      "channels": [
+        {
+          "modbus_index": 0,
+          "name": "thumb_flex",
+          "joint": "right_thumb_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            59
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.0472,
+            "effort": 1.1,
+            "velocity": 2.5303
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.0472
+          ],
+          "model_speed_limit_rad_s": 2.5303,
+          "mimic": [
+            {
+              "joint": "right_thumb_distal_joint",
+              "multiplier": 1.0,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.0472
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 1,
+          "name": "thumb_aux",
+          "joint": "right_thumb_metacarpal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            90
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.5184,
+            "effort": 0.5,
+            "velocity": 2.6175
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.5184
+          ],
+          "model_speed_limit_rad_s": 2.6175,
+          "mimic": []
+        },
+        {
+          "modbus_index": 2,
+          "name": "index",
+          "joint": "right_index_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.4661,
+            "effort": 2.0,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.4658008658008659
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "right_index_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.693
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 3,
+          "name": "middle",
+          "joint": "right_middle_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.4661,
+            "effort": 2.0,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.4658008658008659
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "right_middle_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.693
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 4,
+          "name": "ring",
+          "joint": "right_ring_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.4661,
+            "effort": 2.0,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.4658008658008659
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "right_ring_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.693
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 5,
+          "name": "pinky",
+          "joint": "right_pinky_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "lower": 0.0,
+            "upper": 1.4661,
+            "effort": 2.0,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.4658008658008659
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "right_pinky_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.693
+              ]
+            }
+          ]
+        }
+      ],
+      "locked_joint_positions_rad": {
+        "right_thumb_tip": 0.0,
+        "right_index_tip_joint": 0.0,
+        "right_middle_tip_joint": 0.0,
+        "right_ring_tip_joint": 0.0,
+        "right_pinky_tip_joint": 0.0
+      }
+    }
+  },
+  "standalone_hands": {
+    "left": {
+      "channels": [
+        {
+          "modbus_index": 0,
+          "name": "thumb_flex",
+          "joint": "left_thumb_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            59
+          ],
+          "urdf_limits": {
+            "effort": 1.1,
+            "lower": 0.0,
+            "upper": 1.03,
+            "velocity": 2.5303
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.03
+          ],
+          "model_speed_limit_rad_s": 2.5303,
+          "mimic": [
+            {
+              "joint": "left_thumb_distal_joint",
+              "multiplier": 1.0,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.03
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 1,
+          "name": "thumb_aux",
+          "joint": "left_thumb_metacarpal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            90
+          ],
+          "urdf_limits": {
+            "effort": 0.5,
+            "lower": 0.0,
+            "upper": 1.57,
+            "velocity": 2.6175
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.57
+          ],
+          "model_speed_limit_rad_s": 2.6175,
+          "mimic": []
+        },
+        {
+          "modbus_index": 2,
+          "name": "index",
+          "joint": "left_index_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "effort": 2.0,
+            "lower": 0.0,
+            "upper": 1.41,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.41
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "left_index_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.63
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 3,
+          "name": "middle",
+          "joint": "left_middle_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "effort": 2.0,
+            "lower": 0.0,
+            "upper": 1.41,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.41
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "left_middle_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.63
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 4,
+          "name": "ring",
+          "joint": "left_ring_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "effort": 2.0,
+            "lower": 0.0,
+            "upper": 1.41,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.41
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "left_ring_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.63
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 5,
+          "name": "pinky",
+          "joint": "left_pinky_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "effort": 2.0,
+            "lower": 0.0,
+            "upper": 1.41,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.41
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "left_pinky_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.63
+              ]
+            }
+          ]
+        }
+      ],
+      "locked_joint_positions_rad": {}
+    },
+    "right": {
+      "channels": [
+        {
+          "modbus_index": 0,
+          "name": "thumb_flex",
+          "joint": "right_thumb_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            59
+          ],
+          "urdf_limits": {
+            "effort": 1.1,
+            "lower": 0.0,
+            "upper": 1.03,
+            "velocity": 2.5303
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.03
+          ],
+          "model_speed_limit_rad_s": 2.5303,
+          "mimic": [
+            {
+              "joint": "right_thumb_distal_joint",
+              "multiplier": 1.0,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.03
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 1,
+          "name": "thumb_aux",
+          "joint": "right_thumb_metacarpal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            90
+          ],
+          "urdf_limits": {
+            "effort": 0.5,
+            "lower": 0.0,
+            "upper": 1.57,
+            "velocity": 2.6175
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.57
+          ],
+          "model_speed_limit_rad_s": 2.6175,
+          "mimic": []
+        },
+        {
+          "modbus_index": 2,
+          "name": "index",
+          "joint": "right_index_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "effort": 2.0,
+            "lower": 0.0,
+            "upper": 1.41,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.41
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "right_index_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.63
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 3,
+          "name": "middle",
+          "joint": "right_middle_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "effort": 2.0,
+            "lower": 0.0,
+            "upper": 1.41,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.41
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "right_middle_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.63
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 4,
+          "name": "ring",
+          "joint": "right_ring_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "effort": 2.0,
+            "lower": 0.0,
+            "upper": 1.41,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.41
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "right_ring_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.63
+              ]
+            }
+          ]
+        },
+        {
+          "modbus_index": 5,
+          "name": "pinky",
+          "joint": "right_pinky_proximal_joint",
+          "nominal_device_range_degrees": [
+            0,
+            81
+          ],
+          "urdf_limits": {
+            "effort": 2.0,
+            "lower": 0.0,
+            "upper": 1.41,
+            "velocity": 2.2685
+          },
+          "model_command_range_rad": [
+            0.0,
+            1.41
+          ],
+          "model_speed_limit_rad_s": 1.964069264069264,
+          "mimic": [
+            {
+              "joint": "right_pinky_distal_joint",
+              "multiplier": 1.155,
+              "offset_rad": 0.0,
+              "declared_range_rad": [
+                0.0,
+                1.63
+              ]
+            }
+          ]
+        }
+      ],
+      "locked_joint_positions_rad": {}
+    }
+  },
+  "wrist_mounts": {
+    "left": {
+      "left_base2_joint": {
+        "type": "fixed",
+        "kind": "fixed",
+        "parent": "left_wrist_yaw_link",
+        "child": "left_base2_link",
+        "origin": {
+          "xyz": [
+            0.0415,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis": null,
+        "limits": {},
+        "mimic": null
+      },
+      "left_base_joint": {
+        "type": "fixed",
+        "kind": "fixed",
+        "parent": "left_wrist_yaw_link",
+        "child": "left_base_link",
+        "origin": {
+          "xyz": [
+            0.0591,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            -1.570796326,
+            0.0,
+            -1.570796326
+          ]
+        },
+        "axis": null,
+        "limits": {},
+        "mimic": null
+      }
+    },
+    "right": {
+      "right_base2_joint": {
+        "type": "fixed",
+        "kind": "fixed",
+        "parent": "right_wrist_yaw_link",
+        "child": "right_base2_link",
+        "origin": {
+          "xyz": [
+            0.0415,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "axis": null,
+        "limits": {},
+        "mimic": null
+      },
+      "right_base_joint": {
+        "type": "fixed",
+        "kind": "fixed",
+        "parent": "right_wrist_yaw_link",
+        "child": "right_base_link",
+        "origin": {
+          "xyz": [
+            0.0591,
+            0.0,
+            0.0
+          ],
+          "rpy": [
+            1.570796326,
+            0.0,
+            1.570796326
+          ]
+        },
+        "axis": null,
+        "limits": {},
+        "mimic": null
+      }
+    }
+  }
+}

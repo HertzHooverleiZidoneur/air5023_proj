@@ -1,0 +1,10 @@
+# All budgets use simulation seconds. The first navigation attempt starts with a
+# stowed arm. Inference clients also need their own wall-clock deadlines.
+navigation_timeout_seconds: 45.0
+navigation_attempts: 2
+perception_timeout_seconds: 2.0
+perception_attempts: 3
+grasp_timeout_seconds: 90.0
+policy_timeout_seconds: 45.0
+hybrid_policy_timeout_seconds: 6.0
+visual_cup_center_height_metres: 0.97  # 0.92 m counter + about 0.05 m to cup center

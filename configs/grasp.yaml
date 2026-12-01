@@ -1,0 +1,18 @@
+# Distances and offsets are in metres. Horizontal offsets follow the docked
+# robot's yaw, with +X forward and +Y to the left. Z points up in the world.
+cup_offset_metres: [0.0, -0.028, 0.025]  # finger pads retract on closing
+pregrasp_distance_metres: 0.13
+prelift_clearance_metres: 0.10
+lift_distance_metres: 0.14
+arrival_tolerance_metres: 0.02
+arrival_timeout_seconds: 1.0
+candidates:
+  - name: centered
+    grasp_offset_metres: [0.0, 0.0, 0.0]
+    pregrasp_offset_metres: [0.0, 0.0, 0.0]
+  - name: forward_bias
+    grasp_offset_metres: [0.012, 0.0, 0.0]
+    pregrasp_offset_metres: [0.018, 0.0, 0.005]
+  - name: rearward_bias
+    grasp_offset_metres: [-0.012, 0.0, 0.0]
+    pregrasp_offset_metres: [-0.018, 0.0, 0.005]

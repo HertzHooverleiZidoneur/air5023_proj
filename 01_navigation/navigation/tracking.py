@@ -54,17 +54,23 @@ class RouteTracker:
     MAX_CROSS_TRACK_ANGLE = 0.50
 
     def __init__(self, route: Route, *, max_vx: float, max_wz: float,
-                 cruise_speed: float = DEFAULT_CRUISE_SPEED):
+                 cruise_speed: float = DEFAULT_CRUISE_SPEED, position_tolerance: float | None = None):
         if not math.isfinite(max_vx) or max_vx <= 0:
             raise ValueError("max_vx must be positive and finite")
         if not math.isfinite(max_wz) or max_wz <= 0:
             raise ValueError("max_wz must be positive and finite")
         if not math.isfinite(cruise_speed) or cruise_speed <= 0:
             raise ValueError("Cruise speed must be positive and finite")
+        position_tolerance = self.POSITION_TOLERANCE if position_tolerance is None else position_tolerance
+        if not math.isfinite(position_tolerance) or position_tolerance <= 0:
+            raise ValueError("Position tolerance must be positive and finite")
         self.waypoints = route.waypoints
         self.goal_yaw = route.goal_yaw
         self.max_vx = min(float(max_vx), cruise_speed)
         self.max_wz = min(float(max_wz), 0.75)
+        self.position_tolerance = position_tolerance
+        self.alignment_position_tolerance = position_tolerance + (
+            self.ALIGNMENT_POSITION_TOLERANCE - self.POSITION_TOLERANCE)
         self._segment_index = 0
         self._aligning_at_goal = False
 
@@ -84,7 +90,7 @@ class RouteTracker:
         goal = self.waypoints[-1]
         distance = math.dist((pose.x, pose.y), goal)
         if self._segment_index == last_segment - 1 and (
-                self._aligning_at_goal or distance <= self.POSITION_TOLERANCE):
+                self._aligning_at_goal or distance <= self.position_tolerance):
             return self._finish_at(pose, goal)
 
         segment_start = self.waypoints[self._segment_index]
@@ -126,8 +132,8 @@ class RouteTracker:
         distance = math.dist((pose.x, pose.y), goal)
         # Stretch can drift slightly while turning in place. Keep aligning inside
         # the outer tolerance instead of alternating between translation and yaw.
-        tolerance = (self.ALIGNMENT_POSITION_TOLERANCE if self._aligning_at_goal
-                     else self.POSITION_TOLERANCE)
+        tolerance = (self.alignment_position_tolerance if self._aligning_at_goal
+                     else self.position_tolerance)
         self._aligning_at_goal = distance <= tolerance
         if not self._aligning_at_goal:
             error = _wrap(math.atan2(goal[1] - pose.y, goal[0] - pose.x) - pose.yaw)

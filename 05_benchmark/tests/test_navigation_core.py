@@ -65,6 +65,16 @@ def test_parking_alignment_allows_small_drift_while_turning():
     assert tracker.update(Pose(.98, 0.0, math.pi / 2)).reached
 
 
+def test_configured_parking_tolerance_tracks_closer_to_goal():
+    route = Route(((0.0, 0.0), (1.0, 0.0)))
+    default = RouteTracker(route, max_vx=0.3, max_wz=1.0)
+    precise = RouteTracker(route, max_vx=0.3, max_wz=1.0, position_tolerance=0.01)
+
+    assert default.update(Pose(.98, 0.0)).reached
+    assert precise.update(Pose(.98, 0.0)).vx > 0
+    assert precise.update(Pose(.995, 0.0)).reached
+
+
 def test_faster_cruise_respects_base_limit_and_tapers_before_waypoints():
     route = Route(((0.0, 0.0), (1.0, 0.0)))
     normal = RouteTracker(route, max_vx=0.29, max_wz=1.0)

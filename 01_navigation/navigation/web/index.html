@@ -70,6 +70,12 @@
           <button id="cancel-run" class="cancel-button" type="button" hidden>取消导航</button>
           <button id="reset-sim" class="reset-button" type="button" disabled>重置仿真</button>
         </div>
+        <section id="manual-box-controls" class="goal-section" hidden>
+          <div class="section-heading"><h2>测试箱体</h2></div>
+          <p class="box-message">先在 MuJoCo 把箱子水平拖到通道上方，再选择落地。</p>
+          <div id="manual-box-buttons" class="station-buttons" role="group" aria-label="放下测试箱体"></div>
+          <p id="manual-box-message" class="box-message" aria-live="polite" hidden></p>
+        </section>
         <p id="panel-error" class="panel-error" role="alert" hidden></p>
 
         <div class="panel-rule"></div>

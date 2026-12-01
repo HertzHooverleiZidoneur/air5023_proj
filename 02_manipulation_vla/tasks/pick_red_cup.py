@@ -17,7 +17,8 @@ CONTROLLERS = {"scripted": "scripted_oracle_baseline", "visual": "visual_red_cup
 
 
 def run(robot, metadata, output, instruction=INSTRUCTION, *, on_phase=None, strategy="scripted",
-        policy=None, target_provider=None, execution_config=None, record_target_truth=True):
+        policy=None, target_provider=None, execution_config=None, record_target_truth=True,
+        navigation_session=None, goal_pose=None):
     if instruction.strip().lower().rstrip(".!。") != INSTRUCTION.lower().rstrip("."):
         raise ValueError("The red-cup task requires the documented instruction")
     if strategy not in CONTROLLERS:
@@ -65,7 +66,8 @@ def run(robot, metadata, output, instruction=INSTRUCTION, *, on_phase=None, stra
 
     settings = load("task_execution") if execution_config is None else execution_config
     task = RedCupExecution(robot, metadata, instruction, strategy, load("task"), settings,
-                           policy=policy, target_provider=target_provider, phase=phase, record=record)
+                           policy=policy, target_provider=target_provider, phase=phase, record=record,
+                           navigation_session=navigation_session, goal_pose=goal_pose)
     result = task.run()
     checkpoint = getattr(policy, "checkpoint_id", None) if uses_policy else None
     result.update(controller=CONTROLLERS[strategy], vla_loaded=checkpoint is not None,

@@ -94,13 +94,26 @@
 
 栅格以 5 cm 分辨率投影 MuJoCo 碰撞几何，覆盖起点和目标附近的区域。净空检查使用机器人当前碰撞外形的包络圆，导航期间机械臂保持固定。可以直达时使用直线，否则用八邻域 A* 规划。底盘闭环使用 `RobotInterface.get_state()` 提供的仿真真值位姿，以 `move_base(v,w)` 执行，遇到不可达、净空不足或超时会发送零速。
 
-基线适用于平坦静态场景。碰撞包围盒可能让窄通道变得不可达，地图在任务开始时生成一次。动态避障和自动重规划待后续接入。
+基线适用于平坦静态场景。碰撞包围盒可能让窄通道变得不可达，地图在任务开始时生成一次。
 
 导航回归测试覆盖直行、绕障、堵塞、转向停车和超时。锁定版本的官方 Stretch 模型在简化 MuJoCo 场景中通过了直行、绕障和堵塞停车，绕行到点误差为 2.94 cm / 1.97°。
 
 ```bash
 .venv/bin/python -m pytest -q 05_benchmark/tests/test_navigation_core.py 05_benchmark/tests/test_grid_navigation.py
 ```
+
+## 单目标停靠、动态避障与重规划
+
+任务层向 `session.go(Pose(x, y, yaw))` 下发停靠位姿。动态模式默认关闭。启用后，导航对同一目标绕行，持续受阻超时则停车并抛出 `NavigationBlocked`。
+
+双箱测试以已生成的默认厨房为基础。运行下列命令生成独立副本并启动控制台，然后在 MuJoCo 中平移箱体，用控制台的落地按钮把箱体放入扫描平面。
+
+```bash
+.venv/bin/python 03_data_generate/build_dynamic_two_box.py
+.venv/bin/python 01_navigation/run_console.py --viewer --dynamic-navigation --profile 01_navigation/maps/dynamic_two_box/profile.json
+```
+
+场景、任务结果、停靠精度及待执行验证见[开发情况](自动选点_动态避障_重归划开发情况.md)。
 
 ## Stretch Mini SLAM
 

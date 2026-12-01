@@ -17,6 +17,8 @@ def main():
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--scene", type=Path, help="alternate scene for grid runs with explicit goals")
     parser.add_argument("--planner", choices=("waypoints", "grid"), default="waypoints")
+    parser.add_argument("--dynamic-navigation", action="store_true",
+                        help="Use live LiDAR obstacles and replan grid routes")
     parser.add_argument("--localization", choices=("sim", "slam"), default="sim",
                         help="Grid feedback from simulator pose or Stretch Mini SLAM")
     parser.add_argument("--initial-pose", type=float, nargs=3, metavar=("X", "Y", "YAW"),
@@ -43,6 +45,8 @@ def main():
         parser.error("--localization slam requires --planner grid")
     if args.localization != "slam" and (args.initial_pose or args.map_in or args.map_out):
         parser.error("--initial-pose, --map-in and --map-out require --localization slam")
+    if args.dynamic_navigation and not (args.planner == "grid" and args.localization == "slam" and args.map_in):
+        parser.error("--dynamic-navigation requires --planner grid --localization slam --map-in")
     if args.initial_pose and not all(math.isfinite(value) for value in args.initial_pose):
         parser.error("--initial-pose must contain finite coordinates and yaw")
     if args.map_out is not None and args.map_out.exists():
@@ -97,7 +101,10 @@ def main():
                     slam = StretchSLAM(robot, initial_pose, reference_grid=reference_grid)
                     pose_source = slam.read_pose
                 visits = navigate_grid(robot, args.goal or metadata["navigation_waypoints"],
-                                       timeout=timeout, pose_source=pose_source,
+                                       timeout=timeout,
+                                       pose_source=None if args.dynamic_navigation else pose_source,
+                                       slam=slam if args.dynamic_navigation else None,
+                                       dynamic=args.dynamic_navigation,
                                        navigation_grid=reference_grid,
                                        on_arrival=capture if args.capture_dir else None)
                 result = {"visits": [asdict(visit) for visit in visits], "images": captures}

@@ -74,6 +74,11 @@ class RouteTracker:
         self._segment_index = 0
         self._aligning_at_goal = False
 
+    @property
+    def remaining_waypoints(self):
+        """Waypoints still ahead of the current tracking position."""
+        return self.waypoints[self._segment_index + 1:] or self.waypoints[-1:]
+
     def update(self, pose: Pose) -> Command:
         """Return the next bounded command from one estimated pose."""
         if not all(math.isfinite(value) for value in (pose.x, pose.y, pose.yaw)):

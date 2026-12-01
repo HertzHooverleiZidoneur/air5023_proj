@@ -9,6 +9,7 @@ from evaluation.success_checker import SuccessChecker
 from manipulation.checked_arm import GraspFailure
 from manipulation.grasp import grasp_cup
 from navigation.navigation_interface import navigate
+from navigation.grid_navigation import NavigationBlocked, NavigationUnreachable, GridNavigationError
 from tasks.target_locator import locate_red_cup
 from vla.policy_interface import PolicyInferenceError, run_policy
 
@@ -22,7 +23,12 @@ class Transition:
 
 class RedCupExecution:
     def __init__(self, robot, metadata, instruction, strategy, task_config, settings, *,
-                 policy, target_provider, phase, record):
+                 policy, target_provider, phase, record, navigation_session=None, goal_pose=None):
+        if (navigation_session is None) != (goal_pose is None):
+            raise ValueError("Supply both a navigation session and a goal pose")
+        self.navigation_session = navigation_session
+        self.goal_pose = goal_pose
+        self.arrival = None
         for name in ("navigation_attempts", "perception_attempts"):
             if type(settings[name]) is not int or settings[name] < 1:
                 raise ValueError(f"{name} must be a positive integer")
@@ -38,7 +44,7 @@ class RedCupExecution:
         self.instruction = instruction
         self.strategy = strategy
         self.target_body = metadata["target_body"]
-        self.waypoints = metadata["navigation_waypoints"]
+        self.waypoints = metadata["navigation_waypoints"] if navigation_session is None else ()
         self.task_config = task_config
         self.settings = settings
         self.policy = policy
@@ -70,6 +76,7 @@ class RedCupExecution:
         terminal = self.state_trace[-1]
         success = state == "finished"
         return {**self.checker.update(), "success": success, "strategy": self.strategy,
+                **({"navigation_arrival": self.arrival} if self.arrival else {}),
                 "grasp_attempts": self.grasp_attempts,
                 "failure_stage": None if success else terminal["state"],
                 "failure_reason": terminal["reason"], "failure_detail": terminal["detail"]}
@@ -92,7 +99,21 @@ class RedCupExecution:
     def _navigate(self):
         self.phase("navigate")
         try:
-            navigate(self.robot, self.waypoints, timeout=self.settings["navigation_timeout_seconds"])
+            timeout = self.settings["navigation_timeout_seconds"]
+            if self.navigation_session is None:
+                navigate(self.robot, self.waypoints, timeout=timeout)
+            else:
+                visit = self.navigation_session.go(self.goal_pose, timeout=timeout)
+                if visit is None:
+                    return Transition("failed", "navigation_cancelled")
+                self.arrival = {"goal": [visit.goal.x, visit.goal.y, visit.goal.yaw],
+                                "estimated_pose": [visit.pose.x, visit.pose.y, visit.pose.yaw]}
+        except NavigationBlocked as error:
+            return Transition("failed", "navigation_blocked", str(error))
+        except NavigationUnreachable as error:
+            return Transition("failed", "navigation_unreachable", str(error))
+        except GridNavigationError as error:
+            return Transition("failed", "navigation_error", str(error))
         except TimeoutError as error:
             retry = self.state_attempts["navigate"] < self.settings["navigation_attempts"]
             return Transition("navigate" if retry else "failed", "navigation_timeout", str(error))

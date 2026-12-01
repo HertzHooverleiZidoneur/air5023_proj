@@ -22,6 +22,11 @@ def load_factory(spec):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--headless", action="store_true")
+    parser.add_argument("--goal-pose", nargs=3, type=float, metavar=("X", "Y", "YAW"),
+                        help="Navigate to the task's single docking pose in the kitchen map (m, m, rad)")
+    parser.add_argument("--dynamic-navigation", action="store_true",
+                        help="Replan to the requested docking pose using live LiDAR")
+    parser.add_argument("--profile", type=Path, help="Red-cup kitchen navigation profile for --goal-pose")
     parser.add_argument("--no-cameras", action="store_true", help="Physics-only diagnostic")
     parser.add_argument("--instruction", default="Navigate to the table and pick up the red cup.")
     parser.add_argument("--strategy", choices=("scripted", "visual", "vla", "hybrid"), default="scripted")
@@ -31,6 +36,10 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "out/task")
     parser.add_argument("--linger", type=float, default=0, help="Keep GUI open after the task, seconds")
     args = parser.parse_args()
+    if (args.dynamic_navigation or args.profile) and args.goal_pose is None:
+        parser.error("--profile and --dynamic-navigation require --goal-pose X Y YAW")
+    if args.goal_pose and not all(map(isfinite, args.goal_pose)):
+        parser.error("--goal-pose requires finite map coordinates")
     uses_policy = args.strategy in {"vla", "hybrid"}
     if args.strategy != "scripted" and args.no_cameras:
         parser.error(f"The {args.strategy} strategy requires cameras")
@@ -48,9 +57,14 @@ def main():
     os.environ.setdefault("NUMBA_CACHE_DIR", str(ROOT / ".cache/numba"))
     from robot.robot_interface import RobotInterface
     from tasks.pick_red_cup import run
-    scene = ROOT / "scenes/kitchen/generated/kitchen.xml"
+    profile = None
+    if args.goal_pose:
+        from navigation.prototype import create_session, load_profile
+        from navigation.tracking import Pose
+        profile = load_profile(args.profile)
+    scene = profile.scene if profile else ROOT / "scenes/kitchen/generated/kitchen.xml"
     if not scene.exists():
-        parser.error("Run .venv/bin/python 03_data_generate/build_scene.py first")
+        parser.error(f"Generate the selected kitchen scene first: {scene}")
     metadata = json.loads(scene.with_name("metadata.json").read_text())
     execution_config = None
     if args.policy_seconds is not None:
@@ -78,7 +92,12 @@ def main():
                         robot.viewer.cam.distance = 1.6
                     robot.viewer.sync()
 
+        navigation_session = goal_pose = None
+        if profile:
+            navigation_session = create_session(robot, profile, dynamic=args.dynamic_navigation)
+            goal_pose = Pose(*args.goal_pose)
         result = run(robot, metadata, args.output, args.instruction, strategy=args.strategy,
+                     navigation_session=navigation_session, goal_pose=goal_pose,
                      policy=policy, target_provider=target_provider, execution_config=execution_config,
                      on_phase=on_phase, record_target_truth=args.strategy != "hybrid")
         print(json.dumps(result, indent=2))

@@ -60,8 +60,16 @@ def load_profile(path=None):
         raise ValueError(f"Invalid navigation profile {path}: {error}") from error
 
 
+def create_session(robot, profile, *, dynamic=False, position_tolerance=None):
+    """Attach navigation to an initialized robot in the profile's world."""
+    slam = StretchSLAM(robot, profile.initial_pose, reference_grid=profile.grid)
+    return GridNavigationSession(robot, profile.grid, keepouts=profile.keepouts,
+                                 radius=profile.footprint_radius, slam=slam,
+                                 cruise_speed=profile.cruise_speed, dynamic=dynamic, position_tolerance=position_tolerance)
+
+
 @contextmanager
-def open_session(profile, *, viewer=False, realtime=True, cameras=False, position_tolerance=None):
+def open_session(profile, *, viewer=False, realtime=True, cameras=False, dynamic=False, position_tolerance=None):
     """Open one Stretch world with known spawn and a frozen sensor map."""
     from robot.robot_interface import RobotInterface
 
@@ -74,11 +82,7 @@ def open_session(profile, *, viewer=False, realtime=True, cameras=False, positio
             from perception.camera import configure_overview
 
             configure_overview(robot.viewer.cam)
-        slam = StretchSLAM(robot, profile.initial_pose, reference_grid=profile.grid)
-        session = GridNavigationSession(robot, profile.grid, keepouts=profile.keepouts,
-                                        radius=profile.footprint_radius, slam=slam,
-                                        cruise_speed=profile.cruise_speed,
-                                        position_tolerance=position_tolerance)
+        session = create_session(robot, profile, dynamic=dynamic, position_tolerance=position_tolerance)
         try:
             yield session
         finally:

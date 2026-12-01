@@ -542,6 +542,18 @@ body {
   background: #f2f6f8;
 }
 
+.map-pick:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.box-message {
+  margin: 8px 0;
+  color: #556773;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .pick-crosshair {
   font-size: 18px;
   color: #65839a;

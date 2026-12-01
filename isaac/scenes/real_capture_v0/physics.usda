@@ -1,0 +1,110 @@
+#usda 1.0
+(
+    defaultPrim = "Capture"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Capture"
+{
+    def Cube "FloorCollision" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform token purpose = "guide"
+        double size = 1
+        token visibility = "invisible"
+        float3 xformOp:scale = (6, 6, 0.11)
+        double3 xformOp:translate = (0, 0, -0.055)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def "Table"
+    {
+        def Cylinder "SupportCollision" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.035
+            uniform token purpose = "guide"
+            double radius = 0.45
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.84, 0, 0.7425)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "PedestalCollision" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.72
+            uniform token purpose = "guide"
+            double radius = 0.063
+            token visibility = "invisible"
+            double3 xformOp:translate = (0.84, 0, 0.36)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "Bottle" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 0.12
+
+        def Cylinder "Collision" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.215
+            uniform token purpose = "guide"
+            double radius = 0.032
+            token visibility = "invisible"
+            double3 xformOp:translate = (0, 0, 0.1075)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "OpenCup" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 0.06
+
+        def Cylinder "Collision" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token axis = "Z"
+            double height = 0.086
+            uniform token purpose = "guide"
+            double radius = 0.043
+            token visibility = "invisible"
+            double3 xformOp:translate = (0, 0, 0.043)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "TissuePack" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        float physics:mass = 0.035
+
+        def Cube "Collision" (
+            prepend apiSchemas = ["PhysicsCollisionAPI"]
+        )
+        {
+            uniform token purpose = "guide"
+            double size = 1
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.15, 0.071, 0.048)
+            double3 xformOp:translate = (0, 0, 0.024)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}

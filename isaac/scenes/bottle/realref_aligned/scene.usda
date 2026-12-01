@@ -1,0 +1,17 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    subLayers = [@../../real_capture_v2_clean/scene.usda@]
+)
+
+over "World"
+{
+    over "Capture"
+    {
+        def Xform "Table"
+        {
+            double3 xformOp:translate = (0.29, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}

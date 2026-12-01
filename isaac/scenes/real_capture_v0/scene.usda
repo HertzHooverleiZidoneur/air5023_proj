@@ -1,0 +1,40 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    endTimeCode = 0
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @./workcell.usda@
+    ]
+    timeCodesPerSecond = 24
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "Robot" (
+        prepend references = @../../.cache/robot-candidates/g1-revo2-v2/newton.usda@
+    )
+    {
+        double3 xformOp:translate = (0, 0, 0.8)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Camera "DemoCamera"
+    {
+        float2 clippingRange = (0.025, 25)
+        float focalLength = 31
+        matrix4d xformOp:transform = ( (0.7813979314318402, 0.6240330702407056, 0, 0), (-0.26136758411353767, 0.3272776705421689, 0.9080618438956373, -0), (0.5666606204146307, -0.7095576464322333, 0.4188361107412488, 0), (1.73, -1.4399999999999997, 1.66, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Camera "EgoReference"
+    {
+        float2 clippingRange = (0.025, 25)
+        float focalLength = 27
+        matrix4d xformOp:transform = ( (-0.5505947458271756, 0.8347726791573309, 0, 0), (-0.4914014642518984, -0.3241158594001883, 0.8083770844206112, 0), (0.6748111045311853, 0.4450881753290797, 0.5886650060803957, -0), (1.7200000000000002, 0.62, 1.5700000000000003, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}

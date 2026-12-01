@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "platform": "linux-x86_64",
+  "python": "3.12.15",
+  "uv": {
+    "version": "0.12.9",
+    "archive": "https://github.com/astral-sh/uv/releases/download/0.12.9/uv-x86_64-unknown-linux-gnu.tar.gz",
+    "archive_sha256": "ec7a99cd05e0cd7f80243f135ce1361c76835cb0ee60055d14d20eba8eba1460"
+  },
+  "isaac_lab": {
+    "repository": "https://github.com/isaac-sim/IsaacLab.git",
+    "tag": "v3.0.0",
+    "commit": "e3f7d9ff1f5d7f8280de3ece9000b7117f66bcf4",
+    "upstream_lock": "uv.lock",
+    "upstream_lock_sha256": "2d39902630e1424ce00093d0576a2689b3606572f8b9a531330a8d8abeb1eb60"
+  },
+  "workspace_profiles": {
+    "conversion_and_newton": {"extras": ["importers"], "physics": "newton_mjwarp"},
+    "kit": {"extras": ["isaacsim"], "physics": "newton_mjwarp", "viz": "kit"}
+  },
+  "expected_distributions": {
+    "isaaclab": "28.0.0",
+    "isaaclab-newton": "9.1.4",
+    "newton": "1.6.1",
+    "newton-usd-schemas": "0.5.0",
+    "warp-lang": "1.17.0",
+    "mujoco": "3.12.0",
+    "mujoco-warp": "3.12.0",
+    "torch": "2.11.0+cu130",
+    "usd-exchange": "3.0.1"
+  },
+  "profile_distributions": {
+    "conversion_and_newton": {
+      "isaacsim-asset-isolated": "6.2.0.0",
+      "urdf-usd-converter": "0.3.2",
+      "mujoco-usd-converter": "0.6.1"
+    },
+    "kit": {"isaacsim": "6.2.0.0"}
+  },
+  "provenance": {
+    "compatibility_matrix": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/compatibility.html",
+    "newton_release": "https://github.com/newton-physics/newton/releases/tag/v1.6.1",
+    "newton_commit": "713fecdc41caf0c9d726f5c016939f36e66e3dff"
+  }
+}

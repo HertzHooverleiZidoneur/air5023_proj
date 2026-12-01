@@ -43,7 +43,10 @@ def run(request, output):
     for resource in resources.values():
         if sha256(resource["path"]) != resource["sha256"]:
             raise ValueError("Task resource changed since preflight")
-    metadata = {**metadata, "resources": {name: value["path"] for name, value in resources.items()}}
+    metadata = {**metadata, "resources": {name: value["path"] for name, value in resources.items()},
+                "policy_seed": request["policy_seed"]}
+    strategy = request["strategy"]
+    spec = request.get("strategy_spec", BUILTINS.get(strategy, {}))
     criteria = Criteria(**{key: value for key, value in request["criteria"].items() if key in Criteria.__dataclass_fields__})
     random.seed(request["policy_seed"])
     np.random.seed(request["policy_seed"])
@@ -137,7 +140,9 @@ def run(request, output):
                     self.sample()
 
     with (output / "telemetry.jsonl").open("w", encoding="utf-8") as trace:
-        with MeasuredRobot(condition["scene"], cameras=request["with_images"], realtime=False) as robot:
+        # The RGB adapters fetch each frame through the observation/camera API.
+        with MeasuredRobot(condition["scene"], cameras=request["with_images"], realtime=False,
+                           sample_cameras_on_step=not spec.get("requires_images", False)) as robot:
             if task_kind == PLACE:
                 from manipulation.tcp_retarget import restore_dock
                 restore_dock(robot, Path(resources["dock"]["path"]))
@@ -156,8 +161,6 @@ def run(request, output):
             controller_result = None
             error = None
             try:
-                strategy = request["strategy"]
-                spec = request.get("strategy_spec", BUILTINS.get(strategy, {}))
                 module, symbol = spec.get("entrypoint", strategy).split(":")
                 task = getattr(importlib.import_module(module), symbol)
                 versions = {}
@@ -200,7 +203,13 @@ def run(request, output):
                 success = rejection["success"]
                 metrics.update(success=success, task_success=False, navigation_success=None, grasp_success=None,
                                safe_rejection_success=success, rejection=rejection, reason=rejection["reason"])
-            metrics["information_audit"] = audit_access(request.get("strategy_spec", BUILTINS.get(request["strategy"], {})), robot.api_calls)
+            if isinstance(controller_result, dict):
+                diagnostics = {key: controller_result[key] for key in
+                               ("failure_reason", "failure_detail", "checkpoint", "policy_ticks")
+                               if key in controller_result}
+                if diagnostics:
+                    metrics["controller_diagnostics"] = diagnostics
+            metrics["information_audit"] = audit_access(spec, robot.api_calls)
             write_json(output / "metrics.json", metrics)
             return 0 if success else 1
 

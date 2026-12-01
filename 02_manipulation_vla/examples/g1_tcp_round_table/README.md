@@ -2,7 +2,7 @@
 
 将 G1 真机抓瓶示教在 Isaac 中对齐回放，提取右手捏合中心近似位置（TCP）和开合事件。Stretch 使用自身 IK 跟踪世界坐标中的三维目标。目标夹爪在落桌时沿 Z 下探，确认有桌面承托后松开，停顿 0.55 秒，再撤手。水瓶为自由刚体，夹持和放置依靠接触物理。
 
-验证范围为固定圆桌、固定水瓶初始位置和保存的停靠状态。轨迹以仿真中的瓶子位置完成初始对齐。导航到停靠点、VLA 和 Stretch 真机部署是其他验证任务。200 集 Isaac G1 训练数据由原数据项目管理。
+示例在固定圆桌和水瓶初始位置上验证。轨迹以仿真中的瓶子位置完成初始对齐。底盘可以从保存的停靠状态起步，也可以使用 01 的导航流程抵达停靠点。200 集 Isaac G1 训练数据由原数据项目管理。
 
 ## 运行
 
@@ -14,6 +14,15 @@
 ```
 
 第一条命令用默认厨房（layout 1、style 0、seed 7）生成 `scenes/round_table/generated/kitchen_round_table.xml`。变体以直径 0.90 m、高 0.76 m 的圆桌替换岛台组，并加载水瓶模型。第二条命令运行抓放，写出 `metrics.json` 和 20 Hz 的 `trajectory.jsonl`。结果目录每次应选新名字。加 `--gui` 可用 MuJoCo 实时查看，加 `--render` 可保存逐帧总览图。
+
+生成圆桌后，可从导航场景的起点运行完整流程。
+
+```bash
+.venv/bin/python 03_data_generate/build_round_table_navigation.py
+.venv/bin/python 02_manipulation_vla/run_tcp_retarget.py --navigate --output out/round_table_integrated
+```
+
+导航复用 LiDAR 地图与定位，使用 A* 规划并停到 A 点。停稳后检查位置误差和朝向误差（05 的默认上限是 5 cm 和 5°）以及导航期间的非地面接触。通过检查后，同一台仿真机器人从当前位置执行水瓶抓放。`navigation/` 保存停靠结果和里程计轨迹，根目录的 `metrics.json` 汇总两个阶段的结果。追加 `--gui` 可在同一个窗口观看导航和抓放。
 
 直接跟踪对照使用 `--no-support-projection --no-release-adapt`。使用 `--no-release-adapt` 保留落桌高度修正并跳过松爪停顿和专门撤手。退出码 1 表示物理判据未通过或操作中止。
 
@@ -38,7 +47,7 @@ python 06_data_process/extract_g1_tcp.py \
   out/g1_extract/g1_tcp_source.npz
 ```
 
-`TcpReplay.load(...)` 校验并加载轨迹。`run_retarget(robot, replay, ...)` 在调用方提供的 MuJoCo 实例中执行，期望已停在示例 dock。命令行入口调用 `restore_dock(...)` 设置该初始状态。未来导航联调可在同一个仿真实例停稳后直接调用 `run_retarget`。
+`TcpReplay.load(...)` 校验并加载轨迹。`run_retarget(robot, replay, ...)` 在调用方提供的 MuJoCo 实例中执行，需要机器人已停稳在示例 dock 附近。固定 dock 模式调用 `restore_dock(...)` 初始化，`--navigate` 则直接从导航结束时的仿真状态接续。
 
 ## 验收
 

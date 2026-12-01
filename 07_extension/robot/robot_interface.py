@@ -171,6 +171,10 @@ class RobotInterface:
     def hold(self, seconds):
         self.step(max(1, int(np.ceil(seconds * self.control_hz))))
 
+    def resync_realtime(self):
+        """Resume real-time stepping from the current simulation time."""
+        self._wall_start = time.monotonic() - float(self.data.time)
+
     def close(self):
         if not self._closed:
             self.move_base(0, 0)

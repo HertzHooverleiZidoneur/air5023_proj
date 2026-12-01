@@ -42,11 +42,12 @@ class GridNavigationSession:
     """Own navigation commands and pose feedback for one continuous simulator run."""
 
     def __init__(self, robot, navigation_grid, *, pose_source=None, keepouts=(),
-                 radius=None, slam=None, cruise_speed=DEFAULT_CRUISE_SPEED, dynamic=False):
+                 radius=None, slam=None, cruise_speed=DEFAULT_CRUISE_SPEED, dynamic=False, position_tolerance=None):
         self.robot = robot
         self.grid = navigation_grid
         self.keepouts = tuple(keepouts)
         self.radius = robot_radius(robot.model, robot.data) if radius is None else radius
+        self.position_tolerance = position_tolerance
         self.slam = slam
         self.cruise_speed = cruise_speed
         if dynamic and (slam is None or pose_source is not None):
@@ -75,16 +76,14 @@ class GridNavigationSession:
         self.robot.server.push_command(self.robot.command)
 
     def go(self, goal, *, station=None, timeout=240, cancelled=lambda: False,
-           on_plan=lambda route: None, on_update=lambda pose, phase: None, alternatives=()):
+           on_plan=lambda route: None, on_update=lambda pose, phase: None):
         """Plan and follow a goal. A cancelled job settles and returns None."""
         try:
             if not math.isfinite(timeout) or timeout <= 0:
                 raise ValueError("Navigation timeout must be positive and finite")
             deadline = self.robot.data.time + timeout
             if self.obstacles:
-                return self._go_dynamic(goal, alternatives, station, deadline, cancelled, on_plan, on_update)
-            if alternatives:
-                raise ValueError("Alternative goals require dynamic navigation")
+                return self._go_dynamic(goal, station, deadline, cancelled, on_plan, on_update)
             return self._go(goal, deadline, station, cancelled, on_plan, on_update)
         finally:
             self.stop()
@@ -109,14 +108,14 @@ class GridNavigationSession:
                            footprint_radius=self.radius + 0.05, goal_yaw=approach.yaw,
                            keepouts=self.keepouts)
         if route is None:
-            raise GridNavigationError(f"No clear path to goal ({goal.x:g}, {goal.y:g})")
+            raise NavigationUnreachable(f"No clear path to goal ({goal.x:g}, {goal.y:g})")
         points = route.waypoints
         if station is not None:
             terminal = (goal.x, goal.y)
             if not self.grid.is_segment_clear(points[-1], terminal,
                                               footprint_radius=self.radius + 0.05,
                                               keepouts=self.keepouts):
-                raise GridNavigationError("Station approach lacks clearance")
+                raise NavigationUnreachable("Station approach lacks clearance")
             points = (*points, terminal)
         on_plan(Route(points, goal.yaw))
         if station is None or approach != start:
@@ -131,32 +130,26 @@ class GridNavigationSession:
     def _record(self, event, **details):
         self.navigation_events.append({"event": event, "sim_time": float(self.robot.data.time), **details})
 
-    def _plan_dynamic(self, start, goals, station, grid):
-        """Search immutable maps and poses. This method runs outside the simulator loop."""
-        start_xy = (start.x, start.y)
+    def _plan_dynamic(self, start, goal, station, grid):
+        """Plan to the same requested pose on a snapshot of the obstacle grid."""
+        approach = station.approach if station else goal
         clearance = dict(footprint_radius=self.radius + 0.05, keepouts=self.keepouts)
-        attempts = []
-        for goal in goals:
-            approach = station.approach if station else goal
-            route = plan_route(grid, start_xy, (approach.x, approach.y),
-                               goal_yaw=approach.yaw, **clearance)
-            if route is not None and station is not None:
-                if not grid.is_segment_clear(route.waypoints[-1], (goal.x, goal.y), **clearance):
-                    route = None
-            attempts.append({"goal": (goal.x, goal.y, goal.yaw), "route_found": route is not None})
-            if route is not None:
-                return (goal, route), attempts, True
-        # Static reachability distinguishes a temporary obstruction from an unreachable request.
-        reachable = grid is not self.grid and self._plan_dynamic(start, goals, station, self.grid)[0] is not None
-        return None, attempts, reachable
+        route = plan_route(grid, (start.x, start.y), (approach.x, approach.y),
+                           goal_yaw=approach.yaw, **clearance)
+        if route is not None and station is not None:
+            if not grid.is_segment_clear(route.waypoints[-1], (goal.x, goal.y), **clearance):
+                return None
+        return route
 
-    def _go_dynamic(self, goal, alternatives, station, deadline, cancelled, on_plan, on_update):
+    def _plan_with_reachability(self, start, goal, station, snapshot):
+        route = self._plan_dynamic(start, goal, station, snapshot)
+        reachable = route is not None or self._plan_dynamic(start, goal, station, self.grid) is not None
+        return route, reachable
+
+    def _go_dynamic(self, goal, station, deadline, cancelled, on_plan, on_update):
         if station is not None and station.pose != goal:
             raise ValueError("Station pose must match its goal")
         station = station if station and station.uses_lidar_docking else None
-        if station is not None and alternatives:
-            raise ValueError("Supply alternatives as pose goals without LiDAR station docking")
-        goals = tuple(dict.fromkeys((goal, *alternatives)))
         self.navigation_events.clear()
         self.pose = self._read_pose()
         self.obstacles.update(self.slam.latest_sample, self.pose)
@@ -172,18 +165,18 @@ class GridNavigationSession:
                 snapshot = self.obstacles.grid
                 occupied = self.obstacles.occupied
                 self._record("planning")
-                future = worker.submit(self._plan_dynamic, self.pose, goals, station, snapshot)
+                future = worker.submit(self._plan_with_reachability, self.pose, goal, station, snapshot)
                 while not cancelled() and self.robot.data.time < deadline:
                     if wait((future,), timeout=1 / self.robot.control_hz).done:
                         break
                     on_update(self.tick(), "planning")
                 if cancelled() or self.robot.data.time >= deadline:
                     break
-                plan, attempts, reachable = future.result()
-                self._record("plan_result", attempts=attempts)
+                route, reachable = future.result()
+                self._record("plan_result", goal=(goal.x, goal.y, goal.yaw), route_found=route is not None)
                 if not reachable:
                     raise NavigationUnreachable("No goal is reachable on the fixed navigation grid")
-                if plan is None:
+                if route is None:
                     blocked = True
                     self._record("waiting_for_clearance")
                     while (not cancelled() and self.robot.data.time < deadline
@@ -191,13 +184,12 @@ class GridNavigationSession:
                         on_update(self.tick(), "waiting_for_clearance")
                     continue
 
-                selected, route = plan
-                points = (*route.waypoints, (selected.x, selected.y)) if station else route.waypoints
+                points = (*route.waypoints, (goal.x, goal.y)) if station else route.waypoints
                 if not self._live_route_clear(points[1:] or points, self.radius + 0.05, check_entry=True):
                     blocked = True
                     continue
                 blocked = False
-                on_plan(Route(points, selected.yaw))
+                on_plan(Route(points, goal.yaw))
                 tracker = self._tracker(route)
                 tracking_done = False
                 while not cancelled() and self.robot.data.time < deadline:
@@ -208,7 +200,7 @@ class GridNavigationSession:
                         if station is not None and not cancelled():
                             self._dock(station, deadline, cancelled, on_update)
                         if not cancelled() and self.robot.data.time < deadline:
-                            return Visit(selected, self.pose, points, float(self.robot.data.time))
+                            return Visit(goal, self.pose, points, float(self.robot.data.time))
                         break
                     except _RouteBlocked as error:
                         blocked = True
@@ -219,7 +211,7 @@ class GridNavigationSession:
                         resume_by = min(deadline, self.robot.data.time + 1.25)
                         remaining = () if tracking_done else tracker.remaining_waypoints
                         if station is not None:
-                            remaining = (*remaining, (selected.x, selected.y))
+                            remaining = (*remaining, (goal.x, goal.y))
                         while not cancelled() and self.robot.data.time < resume_by:
                             if self._live_route_clear(remaining, self.radius + LIVE_CLEARANCE_MARGIN,
                                                       check_entry=True):
@@ -228,8 +220,6 @@ class GridNavigationSession:
                                 break
                             on_update(self.tick(), "checking_original_route")
                         if blocked:
-                            # Prefer the current target even after an earlier switch to a backup.
-                            goals = (selected, *(other for other in goals if other != selected))
                             break
             if cancelled():
                 self._settle(on_update, "cancelling")
@@ -252,7 +242,7 @@ class GridNavigationSession:
     def _tracker(self, route):
         robot = self.robot
         return RouteTracker(route, max_vx=robot.base_limits[0], max_wz=robot.base_limits[1],
-                            cruise_speed=self.cruise_speed)
+                            cruise_speed=self.cruise_speed, position_tolerance=self.position_tolerance)
 
     def _follow(self, route, deadline, cancelled, on_update, *, tracker=None):
         tracker = tracker or self._tracker(route)

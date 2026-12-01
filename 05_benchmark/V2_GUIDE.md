@@ -61,6 +61,37 @@ B/E 的候选绕行航点保留在 `source_condition` 供审查，当前原红�
 
 G1 适配器须通过 `robot.set_gripper(open=True/False)` 明确发出开合命令；兼容 `position` 时以归一化开度 >0.5 记为开、≤0.5 记为闭。不得绕过该接口直接写 actuator，否则独立评测不能认定已观察到松爪动作。
 
+红杯正常任务还可通过 `--strategies` 选择 `visual_red_cup`、`octo_red_cup` 或 `hybrid_red_cup`，均需要 `--with-images`。这些策略的航点导航会读取仿真底盘位姿，因此权限标为 `oracle`。视觉策略用头部 RGB、相机位姿和台面高度估计红杯位置。Octo Small 1.5 以头部 RGB、抓取指令和由 `--seeds` 派生的采样种子生成动作。混合策略用视觉对位，让 Octo 负责夹持，再根据仿真双指接触切换到抬升控制器。各策略沿用 05 的独立物理验收。
+
+在项目根目录运行视觉策略。
+
+```bash
+.venv/bin/python 05_benchmark/run_benchmark.py --with-images --strategies visual_red_cup \
+  --output out/team05/visual_red_cup
+```
+
+安装 Octo 环境和权重后，在一个终端启动推理服务并等到 `Octo available`。安装步骤见 [02.2 的说明](../02_manipulation_vla/README.md)。
+
+```bash
+.tools/octo-venv/bin/python 02_manipulation_vla/serve_octo.py --port 8766
+```
+
+在另一个终端运行 Octo 策略。`--timeout` 为每回合的墙钟预算，需覆盖 CPU 推理时间。
+
+```bash
+AIR5023_OCTO_URL=http://127.0.0.1:8766 .venv/bin/python 05_benchmark/run_benchmark.py \
+  --with-images --strategies octo_red_cup --seeds 7 --timeout 480 --output out/team05/octo_red_cup
+```
+
+使用同一个 Octo 服务评测混合抓取。
+
+```bash
+AIR5023_OCTO_URL=http://127.0.0.1:8766 .venv/bin/python 05_benchmark/run_benchmark.py \
+  --with-images --strategies hybrid_red_cup --seeds 7 19 31 --output out/team05/hybrid_red_cup
+```
+
+回合的 `metrics.json` 保存任务结果和 `controller_diagnostics`，其中可查看 Octo checkpoint、执行的控制周期及失败原因。
+
 自定义策略使用 `--strategy-file declarations.json --strategies my_method`。声明格式如下，其中入口需要替换成实际实现：
 
 ```json

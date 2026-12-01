@@ -9,7 +9,7 @@
     idle: '就绪', planning: '规划路线', starting: '准备启动', running: '正在导航',
     cancelling: '正在停车', resetting: '正在重置', needs_pose: '待初始化',
     arrived: '已到达', cancelled: '已取消',
-    unreachable: '目标不可达', busy: '仿真被占用', error: '运行异常'
+    blocked: '持续受阻', timeout: '导航超时', unreachable: '目标不可达', busy: '仿真被占用', error: '运行异常'
   };
   const phaseLabels = { align: '对准', track: '行驶', final_align: '终点对准',
     docking: '直线停靠', 'acquiring station plane': '寻找工位平面', settling: '停稳', cancelling: '停稳',
@@ -292,7 +292,7 @@
     elements.target.textContent = pickedGoal ? `${fmt(pickedGoal.x, 3)}, ${fmt(pickedGoal.y, 3)} m` : '尚未选择';
     const status = labels[state.status] || state.status || '未知状态';
     elements.status.textContent = status;
-    elements.statusIndicator.className = `status-indicator ${active(state) ? 'busy' : ['error', 'unreachable', 'busy'].includes(state.status) ? 'error' : ['arrived', 'cancelled'].includes(state.status) ? 'active' : ''}`;
+    elements.statusIndicator.className = `status-indicator ${active(state) ? 'busy' : ['error', 'blocked', 'timeout', 'unreachable', 'busy'].includes(state.status) ? 'error' : ['arrived', 'cancelled'].includes(state.status) ? 'active' : ''}`;
     elements.phase.textContent = state.phase && (active(state) || state.phase === 'contact_stop')
       ? (phaseLabels[state.phase] || state.phase) : '';
     const details = {
@@ -304,6 +304,8 @@
       resetting: '正在从出生位建立定位。',
       arrived: '已停稳，可继续选择下一目标。',
       cancelled: '已停稳，可继续选择下一目标。',
+      blocked: '底盘已停止，可移开障碍后重试。',
+      timeout: '本次导航已超时。',
       unreachable: '请在已知空闲区域选择目标。',
       busy: '稍后可重试。',
       error: '请检查本机仿真连接。',
@@ -318,7 +320,7 @@
     elements.sequence.textContent = Number.isFinite(state.seq) ? `SEQ ${state.seq}` : 'SEQ —';
     updateActions();
     clearError();
-    if (lastStatus !== state.status && ['arrived', 'cancelled', 'unreachable', 'busy', 'error', 'needs_pose'].includes(state.status)) picking = false;
+    if (lastStatus !== state.status && ['arrived', 'cancelled', 'blocked', 'timeout', 'unreachable', 'busy', 'error', 'needs_pose'].includes(state.status)) picking = false;
     lastStatus = state.status;
     updateMapHint(); render(); schedulePoll(active(state) ? 200 : 1000);
   }

@@ -166,6 +166,9 @@ def main():
                           for seed in args.seeds for repeat in range(args.episodes))
     if not matrix:
         parser.error("No compatible runnable condition/strategy pairs; pending or unsupported cases are not scores")
+    image_strategies = {item["strategy"] for item in matrix if item["strategy_spec"].get("requires_images")}
+    if image_strategies and not args.with_images:
+        parser.error(f"--with-images is required for {', '.join(sorted(image_strategies))}")
     rejection_criteria = task_config.get("safe_rejection")
     if any(item["condition"]["track"] == "safe_rejection" for item in matrix):
         from evaluation.rejection import StopCheck

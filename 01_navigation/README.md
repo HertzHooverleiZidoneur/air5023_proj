@@ -102,15 +102,18 @@
 .venv/bin/python -m pytest -q 05_benchmark/tests/test_navigation_core.py 05_benchmark/tests/test_grid_navigation.py
 ```
 
-## 自动选点、动态避障与重规划
+## 单目标停靠、动态避障与重规划
 
-机器人用固定厨房地图定位，用实时 LiDAR 将临时障碍叠加到规划地图。受阻后先停车，再检查原路线，按需规划绕行或切换到调用方提供的备选点。所有候选暂时无路时，停车等待到本次导航的时限。
+任务层向 `session.go(Pose(x, y, yaw))` 下发停靠位姿。动态模式默认关闭。启用后，导航对同一目标绕行，持续受阻超时则停车并抛出 `NavigationBlocked`。
 
-通过 Web Console 测试手动目标时，在 `01_navigation/run_console.py` 启动命令中加入 `--viewer --dynamic-navigation`。加载带可拖动箱子的厨房配置后，先在 MuJoCo 把箱体水平拖到空闲通道上方，再在 Web Console 点对应的落地按钮。底盘 LiDAR 通过地面附近的扫描平面观测箱体。
+双箱测试以已生成的默认厨房为基础。运行下列命令生成独立副本并启动控制台，然后在 MuJoCo 中平移箱体，用控制台的落地按钮把箱体放入扫描平面。
 
-如果悬空箱体越过扫描平面并撞到机器人，Web Console 会通过 MuJoCo 的物理接触记录发出停车指令并终止这次导航。移开箱体后可重新下发目标。在地面上被 LiDAR 探测到的障碍会触发现有避障和重规划流程。命令行栅格导航使用 `--planner grid --localization slam --map-in <grids.json> --dynamic-navigation`。
+```bash
+.venv/bin/python 03_data_generate/build_dynamic_two_box.py
+.venv/bin/python 01_navigation/run_console.py --viewer --dynamic-navigation --profile 01_navigation/maps/dynamic_two_box/profile.json
+```
 
-抓取任务可调用 [停靠点选择接口](navigation/goal_selection.py)，传入物品的世界坐标、台面范围和抓取可达性函数。把返回的首选与备选位姿交给启用动态避障的 [导航会话](navigation/grid_navigation.py)。会话返回成功到站的停靠位姿供抓取流程使用。
+场景、任务结果、停靠精度及待执行验证见[开发情况](自动选点_动态避障_重归划开发情况.md)。
 
 ## Stretch Mini SLAM
 

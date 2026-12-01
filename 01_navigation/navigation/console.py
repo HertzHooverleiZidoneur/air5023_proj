@@ -11,7 +11,7 @@ from pathlib import Path
 from threading import RLock
 from uuid import uuid4
 
-from .grid_navigation import GridNavigationError, NavigationBlocked
+from .grid_navigation import GridNavigationError, NavigationBlocked, NavigationUnreachable
 from .manual_boxes import ManualBoxContact, ManualBoxes
 from .map_exports import rasterize
 from .tracking import Pose
@@ -125,13 +125,16 @@ class Console:
             self.update(status="error", phase="contact_stop", detail=str(error))
             return
         except NavigationBlocked:
-            self.update(status="error", detail="受阻超时，底盘已停止。")
+            self.update(status="blocked", detail="受阻超时，底盘已停止。")
             return
         except TimeoutError:
-            self.update(status="error", detail="导航超时，底盘已停止。")
+            self.update(status="timeout", detail="导航超时，底盘已停止。")
+            return
+        except NavigationUnreachable as error:
+            self.update(status="unreachable", detail=str(error))
             return
         except GridNavigationError as error:
-            self.update(status="unreachable", detail=str(error))
+            self.update(status="error", detail=str(error))
             return
         except InterruptedError:
             raise

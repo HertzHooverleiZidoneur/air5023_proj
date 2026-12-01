@@ -1,8 +1,8 @@
 # Stretch VLA Home
 
-基于 **Hello Robot Stretch 3、MuJoCo 和 RoboCasa** 的家庭移动操作仿真工程。当前实现一个固定厨房中的“导航到岛台并拿起红杯”脚本基线，并提供后续 VLA 二次开发接口。
+基于 **Hello Robot Stretch 3、MuJoCo 和 RoboCasa** 的家庭移动操作仿真工程。在固定厨房中提供红杯任务的脚本和视觉基线，并接入 Octo Small 1.5 推理策略。
 
-本项目复用官方机器人模型、动力学、底盘控制、关节/夹爪指令映射、相机渲染、厨房布局及接触检查。VLA checkpoint、模型推理、训练和语义导航属于后续开发范围。
+本项目复用官方机器人模型、动力学、底盘控制、关节/夹爪指令映射、相机渲染、厨房布局及接触检查。Octo 使用公开预训练权重，在机器人停靠后预测操作动作。
 
 ## 按文件夹分工
 
@@ -18,7 +18,7 @@
 | 06 | [06_data_process](06_data_process/README.md) | 感知、数据校验、清洗和格式转换 | `06_data_process/process_episode.py` |
 | 07 | [07_extension](07_extension/README.md) | 公共机器人接口、安装、仿真与演示扩展 | `07_extension/run_sim.py`、`record_demo.py` |
 
-**[完整任务分工与协作约定](docs/development/README.md)**。导航和抓取基线可运行，VLA 和真机后端留待对应组开发。
+**[完整任务分工与协作约定](docs/development/README.md)**。导航和抓取基线可运行。Octo 的独立安装和推理命令见 [02 组说明](02_manipulation_vla/README.md#022--octo-small-15)。真机后端待 04 组开发。
 
 ## 示意视频
 
@@ -157,7 +157,9 @@ with RobotInterface("scenes/kitchen/generated/kitchen.xml", gui=True) as robot:
 
 `get_state()` 中夹爪读数保留官方 `[-0.376, 0.56]` 标定范围，`to_policy_input()` 将它转换为归一化开度。`get_object_pose(name)` 提供用于脚本目标和评估的仿真真值，该数据不进入 VLA Observation。
 
-## 后续 VLA 接入
+## VLA 接入
+
+项目提供 [Octo Small 1.5 预训练策略](02_manipulation_vla/README.md#022--octo-small-15)，可通过单独的推理环境运行。抓取结果由 05 的物理判据评估。
 
 实现 `vla.policy_interface.Policy` 的 `reset(instruction)` 和 `predict(observation)`，返回一个或多个 `Action`，即可接入 `run_policy`。每个 Action 对应一个动作周期，单次动作块最多 1 秒。
 
@@ -179,8 +181,9 @@ OpenPI/DROID 的 7 关节机械臂动作不能直接作为 Stretch 的升降、�
 
 ## 当前边界
 
-- 脚本基线只支持文档中的固定指令。导航目标和抓取三维坐标取自仿真真值；RGB 红色检测用于观察检查，尚未用于驱动导航或抓取。
-- 当前验证一个固定布局和杯子实例。抓取脚本的 waypoint 路径假定已知通道空闲。独立 Navigation Prototype 提供固定地图上的 Mini SLAM、A* 和 A/B 巡检，动态避障和跨房间导航留待后续开发。
+- 红杯任务使用固定指令和预设导航航点。脚本策略读取仿真杯子坐标，视觉策略用头部 RGB 和固定台面标定估计抓取目标。
+- 红杯操作阶段有有限重试。Octo 的 CMU Stretch 映射控制伸缩、升降和夹爪。
+- 独立 Navigation Prototype 提供固定地图上的 Mini SLAM、A* 和 A/B 巡检。动态避障和跨房间导航留待后续开发。
 - 厨房部分电器的旧外观资产已不在官方公开备份包中。生成器保留官方碰撞几何，以简化外观显示这些电器；缺失物理网格时直接失败，不静默移除碰撞。完整清单见 `scenes/kitchen/generated/asset_compatibility.json`。
 - 所有部署与资产适配情况见 [兼容性记录](docs/compatibility.md)。生成的 MJCF 使用绝对资产路径，移动项目后需重跑 `build_scene.py`。
 

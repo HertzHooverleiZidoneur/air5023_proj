@@ -1,0 +1,47 @@
+# TEAM-06.3 contract for the 2026-11-28 round-table bottle delivery.
+# The delivery has no base velocity/head action and no head state; those fields
+# are intentionally absent rather than fabricated from actuator_ctrl.
+schema_version: model-data-contract-1.0
+name: g1_round_table_delivery_v1
+target_model: null
+
+state:
+  order:
+    - base_x
+    - base_y
+    - base_yaw
+    - lift
+    - arm
+    - wrist_yaw
+    - wrist_pitch
+    - wrist_roll
+    - gripper
+  units: "metres/radians; gripper normalized 0..1 from measured actuator angle"
+  gripper:
+    source: gripper_raw
+    offset: 0.376
+    scale: 0.936
+
+action:
+  order:
+    - lift
+    - arm
+    - wrist_yaw
+    - wrist_pitch
+    - wrist_roll
+    - gripper
+  source_field: actions
+  source_order_field: action_order
+  semantics: "absolute lift/total extension/wrist angles; normalized binary gripper aperture"
+
+images:
+  keys:
+    - head
+    - wrist
+  color: RGB
+  resize: null
+  normalize: true
+
+normalization:
+  state: true
+  action: true

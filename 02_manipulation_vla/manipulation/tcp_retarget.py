@@ -11,6 +11,8 @@ from scipy.signal import savgol_filter
 from evaluation.round_table import RoundTableContacts, SETTLE_SECONDS, TABLETOP, summarize
 from manipulation.arm_controller import ARM_JOINTS
 
+ROUND_TABLE_INSTRUCTION = "Pick up the water bottle and put it back down on the round table."
+
 
 @dataclass(frozen=True)
 class TcpReplay:
@@ -116,8 +118,9 @@ def _interpolate(start, end):
     return lambda fraction: start + (end - start) * _ease(fraction)
 
 
-def run_retarget(robot, replay, *, support_projection=True, release_adapt=True, on_sample=None):
-    """Operate on an existing simulator at the example's round-table dock."""
+def run_retarget(robot, replay, *, support_projection=True, release_adapt=True,
+                 on_sample=None, on_transition=None):
+    """Operate at the round-table dock and optionally record pre-action observations."""
     robot.move_base(0, 0)
     robot.set_gripper(open=True)
     joints = robot.get_state()["joints"]
@@ -139,6 +142,8 @@ def run_retarget(robot, replay, *, support_projection=True, release_adapt=True, 
             robot.set_gripper(open=not closing)
         steps = max(1, round(duration * robot.control_hz))
         for i in range(1, steps + 1):
+            if on_transition is not None:
+                observation = robot.get_observation(ROUND_TABLE_INSTRUCTION)
             goal = target(i / steps) if target is not None else None
             if goal is not None:
                 tracker.command(goal)
@@ -152,6 +157,8 @@ def run_retarget(robot, replay, *, support_projection=True, release_adapt=True, 
             trace.append(sample)
             if on_sample is not None:
                 on_sample(sample)
+            if on_transition is not None:
+                on_transition(observation, sample)
 
     # Align the source close point to the bottle at startup using simulator truth.
     grab = initial_bottle + [0, -0.029, 0.098]

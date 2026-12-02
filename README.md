@@ -1,8 +1,16 @@
-# Stretch VLA Home
+# AIR5023 机器人仿真项目
 
-基于 **Hello Robot Stretch 3、MuJoCo 和 RoboCasa** 的家庭移动操作仿真工程。在固定厨房中提供红杯任务的脚本和视觉基线，并接入 Octo Small 1.5 推理策略。
+仓库包含 **Stretch 3 + MuJoCo** 家庭移动操作和 **Unitree G1 + Isaac Lab** 圆桌抓放两套仿真实验。
 
-本项目复用官方机器人模型、动力学、底盘控制、关节/夹爪指令映射、相机渲染、厨房布局及接触检查。Octo 使用公开预训练权重，在机器人停靠后预测操作动作。
+## 演示视频
+
+| Isaac Lab · Unitree G1 + Revo 2 | MuJoCo · Hello Robot Stretch 3 |
+|---|---|
+| [![G1 使用 SmolVLA 抓取并放回水瓶](media/isaac_g1_smolvla_preview.gif)](media/isaac_g1_smolvla.mp4) | [![Stretch 3 在圆桌前抓取并放回水瓶](media/stretch_round_table_preview.gif)](media/stretch_g1_round_table.mp4) |
+| 固定场景中的 SmolVLA 闭环抓放 | 从停靠点复跑 G1 示教中的 TCP 轨迹 |
+| [完整视频 · 18 秒](media/isaac_g1_smolvla.mp4) · [Isaac 运行说明](isaac/README.md) | [完整视频 · 26 秒](media/stretch_g1_round_table.mp4) · [圆桌抓放说明](02_manipulation_vla/examples/g1_tcp_round_table/README.md) |
+
+MuJoCo 版本复用官方机器人模型、动力学、底盘与夹爪控制、相机渲染和 RoboCasa 厨房布局。在固定厨房中提供红杯任务的脚本和视觉基线。Octo Small 1.5 使用公开预训练权重，在机器人停靠后预测操作动作。
 
 ## 按文件夹分工
 
@@ -20,7 +28,7 @@
 
 **[完整任务分工与协作约定](docs/development/README.md)**。导航和抓取基线可运行。Octo 的独立安装和推理命令见 [02 组说明](02_manipulation_vla/README.md#022--octo-small-15)。真机后端待 04 组开发。
 
-## 示意视频
+## MuJoCo 厨房红杯基线录像
 
 [![点击查看实际仿真示意视频](media/demo_poster.png)](media/stretch_vla_demo.mp4)
 
@@ -79,7 +87,7 @@ MUJOCO_GL=egl .venv/bin/python 02_manipulation_vla/run_task.py --headless
 .venv/bin/python 02_manipulation_vla/run_tcp_retarget.py --output out/round_table_demo
 ```
 
-加 `--gui` 可在 MuJoCo 窗口观看。仓库提供单条 TCP 样例、初始状态和圆桌资产。详见 [圆桌抓放与数据交接](02_manipulation_vla/examples/g1_tcp_round_table/README.md) 和 [仿真录像](media/stretch_g1_round_table.mp4)。
+固定停靠模式默认采集头部和腕部 RGB，图像、动作前的关节状态和对应动作保存在 `--output` 目录。加 `--gui` 可在 MuJoCo 窗口观看，加 `--no-cameras` 可只运行物理仿真。详见 [圆桌抓放与数据交接](02_manipulation_vla/examples/g1_tcp_round_table/README.md) 和 [仿真录像](media/stretch_g1_round_table.mp4)。
 
 ## 运行结果
 

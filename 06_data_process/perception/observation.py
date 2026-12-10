@@ -1,4 +1,8 @@
-"""TEAM-06: observation contract, shared with TEAM-02 model adapters."""
+"""TEAM-06: observation contract, shared with TEAM-02 model adapters.
+
+The round-table bottle path is RGB-only; depth/camera fields are not part of
+the current delivery.
+"""
 from dataclasses import dataclass
 import numpy as np
 
